@@ -293,7 +293,10 @@ export default function MobRuntime() {
         if (!visible()) return;
         const r = pen.getBoundingClientRect();
         const vh = window.innerHeight || 844;
-        const p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh)));
+        // Start drawing while the line scrolls into view, not only once it is pinned,
+        // so there is never a long empty screen before the first stroke.
+        const lead = vh * 0.75;
+        const p = Math.max(0, Math.min(1, (lead - r.top) / Math.max(1, r.height - vh + lead)));
         const rev = Math.min(1, p * 1.12);
         img.style.clipPath = `inset(0 0 ${((1 - rev) * 100).toFixed(2)}% 0)`;
         let k = 0;
