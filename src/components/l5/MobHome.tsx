@@ -405,7 +405,7 @@ function SayHi() {
           </div>
         </div>
       </div>
-      <Img name="open-to-work" alt={l5.sayHi.openAlt} style={S('display:block;width:270px;height:auto;margin:-6px 0 0 96px;transform:rotate(-7deg)')} />
+      <Img name="open-to-work" alt={l5.sayHi.openAlt} style={S('position:relative;z-index:2;display:block;width:190px;height:auto;margin:-34px 0 0 182px;transform:rotate(-7deg)')} />
       <div style={S(`margin:40px 24px 0;text-align:center;${LABEL}font-size:11px`)}>
         {l5.sayHi.open}
         <br />
