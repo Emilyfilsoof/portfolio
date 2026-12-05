@@ -204,6 +204,8 @@ export default function MobRuntime() {
       let axis = '';
       let movedFlag = false;
       let pid = -1;
+      let swapping = false;
+      const stacked = !!ph.closest('.mstack');
       let sx = 0;
       let sy = 0;
       let py = 0;
@@ -278,6 +280,7 @@ export default function MobRuntime() {
         }
       };
       on(ph, 'pointerdown', (ev: PointerEvent) => {
+        if (swapping) return;
         dragging = true;
         axis = '';
         movedFlag = false;
@@ -304,8 +307,9 @@ export default function MobRuntime() {
           }
         }
         if (axis === 'x') {
-          scr[act].style.transition = 'none';
-          scr[act].style.transform = `translate3d(${(mx * 0.6).toFixed(1)}px,0,0)`;
+          if (!stacked) return;
+          ph.style.transition = 'none';
+          ph.style.transform = `translate3d(${mx.toFixed(1)}px,${(Math.abs(mx) * 0.05).toFixed(1)}px,0) rotate(${(mx * 0.05).toFixed(2)}deg)`;
           return;
         }
         if (axis !== 'y') return;
@@ -321,12 +325,35 @@ export default function MobRuntime() {
       const up = (ev: PointerEvent) => {
         if (!dragging) return;
         dragging = false;
-        if (axis === 'x') {
+        if (axis === 'x' && stacked) {
           const mx = (ev.clientX - sx) / zoomOf();
-          const el = scr[act];
-          el.style.transition = noMotion ? 'none' : 'transform .3s cubic-bezier(.2,.8,.2,1)';
-          el.style.transform = '';
-          if (Math.abs(mx) > 50) select(act + (mx < 0 ? 1 : -1));
+          if (Math.abs(mx) > 60) {
+            // The phone flies off like a sheet, and the next site arrives in a new phone.
+            const dir = mx < 0 ? -1 : 1;
+            swapping = true;
+            ph.style.transition = noMotion ? 'none' : 'transform .32s cubic-bezier(.3,.6,.4,1), opacity .32s ease';
+            ph.style.transform = `translate3d(${dir * 430}px,30px,0) rotate(${dir * 18}deg)`;
+            ph.style.opacity = '0';
+            window.setTimeout(
+              () => {
+                select(act - dir);
+                ph.style.transition = 'none';
+                ph.style.transform = 'translate3d(0,26px,0) scale(.94)';
+                requestAnimationFrame(() =>
+                  requestAnimationFrame(() => {
+                    ph.style.transition = noMotion ? 'none' : 'transform .42s cubic-bezier(.2,.8,.2,1), opacity .3s ease';
+                    ph.style.transform = '';
+                    ph.style.opacity = '1';
+                    swapping = false;
+                  }),
+                );
+              },
+              noMotion ? 0 : 320,
+            );
+          } else {
+            ph.style.transition = noMotion ? 'none' : 'transform .35s cubic-bezier(.2,.8,.2,1)';
+            ph.style.transform = '';
+          }
         }
         idleUntil = performance.now() + 2500;
         start();
@@ -336,8 +363,13 @@ export default function MobRuntime() {
       if (scr.length > 1) {
         select(0);
         nudgeOnce(
-          () => scr[act],
-          () => [{ transform: 'none' }, { transform: 'translate3d(-26px,0,0)' }, { transform: 'translate3d(6px,0,0)' }, { transform: 'none' }],
+          () => ph,
+          () => [
+            { transform: 'none' },
+            { transform: 'translate3d(-30px,2px,0) rotate(-4deg)' },
+            { transform: 'translate3d(8px,0,0) rotate(.5deg)' },
+            { transform: 'none' },
+          ],
         );
       }
       if ('IntersectionObserver' in window) {

@@ -291,7 +291,23 @@ function Websites() {
   return (
     <section id="m-websites" className="msec" style={S(`position:relative;height:${130 + PHH + 170}px;overflow:hidden;scroll-margin-top:52px`)}>
       <h2 style={S(`position:absolute;left:0;right:0;top:44px;margin:0;text-align:center;${BIG(62)}`)}>WEBSITES</h2>
-      <PhoneFrame style={`position:absolute;left:50%;top:130px;margin-left:-${PW / 2}px`}>
+      <div className="mstack" style={S(`position:absolute;left:50%;top:130px;width:${PW}px;height:${PHH}px;margin-left:-${PW / 2}px`)}>
+        {/* Two phones behind the front one, like the pile of sheets: there are more sites. */}
+        {[
+          [9, 12, 5],
+          [-9, 18, -4],
+        ].map(([x, y, r]) => (
+          <div
+            key={r}
+            aria-hidden="true"
+            style={S(
+              `position:absolute;inset:0;transform:translate(${x}px,${y}px) rotate(${r}deg);background:#0E0E0E;border-radius:36px;box-shadow:inset 0 0 0 1.5px #3A3A3A,0 10px 24px -12px rgba(28,26,24,.35)`,
+            )}
+          >
+            <div style={S(`position:absolute;left:${PBZ}px;top:${PBZ}px;right:${PBZ}px;bottom:${PBZ}px;border-radius:26px;background:#EFEDE8`)} />
+          </div>
+        ))}
+      <PhoneFrame style="position:absolute;left:0;top:0;z-index:2">
         {svs.map((sv, i) => (
           <PhoneScreen
             key={sv.s.id}
@@ -304,6 +320,7 @@ function Websites() {
           />
         ))}
       </PhoneFrame>
+      </div>
       <div style={S(`position:absolute;left:24px;right:24px;top:${130 + PHH + 26}px;display:flex;justify-content:space-between;${LABEL}`)}>
         <span data-count="1">01 / 04</span>
         <span style={S(`color:${MUTE}`)}>Swipe the phone →</span>
