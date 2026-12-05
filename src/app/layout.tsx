@@ -5,13 +5,13 @@ import './l5.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.emilyfilsoof.com'),
-  title: { default: l5.title, template: '%s · Emily Filsoof' },
+  title: { default: l5.title, template: '%s · Emily Rose Filsoof' },
   description: l5.description,
   openGraph: {
     title: l5.title,
     description: l5.description,
     url: '/',
-    siteName: 'Emily Filsoof',
+    siteName: 'Emily Rose Filsoof',
     locale: 'en_GB',
     type: 'website',
   },

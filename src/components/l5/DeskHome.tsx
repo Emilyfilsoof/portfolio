@@ -39,7 +39,7 @@ export function DeskHeader({ crumb }: { crumb?: string }) {
       className="hdr dhdr"
     >
       <Link href="/#top" className="lnk" style={S('justify-self:start')}>
-        Emily Filsoof
+        Emily Rose Filsoof
       </Link>
       <div style={S(`color:${MUTE}`)}>
         {crumb ? <span>{crumb}</span> : <span data-crumb="1">Index</span>}
@@ -505,7 +505,7 @@ function SayHi() {
         </a>
       </div>
       <div style={S('position:absolute;left:100px;right:100px;bottom:44px;display:flex;align-items:flex-end;gap:16px')}>
-        <span style={S(`${SANS}font-size:28px;font-weight:500;white-space:nowrap`)}>EMILY FILSOOF</span>
+        <span style={S(`${SANS}font-size:28px;font-weight:500;white-space:nowrap`)}>EMILY ROSE FILSOOF</span>
         <svg aria-hidden="true" height="20" style={S('flex:1')}>
           <line x1="0" y1="18" x2="100%" y2="2" stroke={CREAM} strokeWidth="1" />
         </svg>

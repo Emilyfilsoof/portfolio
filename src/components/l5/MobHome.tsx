@@ -36,7 +36,7 @@ export function MobHeader() {
       )}
     >
       <Link href="/#m-top" style={S(plain)}>
-        Emily Filsoof
+        Emily Rose Filsoof
       </Link>
       <button type="button" className="mmenu" data-noscramble="1" aria-expanded="false" aria-controls="mnav" style={S(plain)}>
         Menu
@@ -418,7 +418,7 @@ function SayHi() {
         </a>
       </div>
       <div style={S('margin:70px 20px 0;display:flex;align-items:flex-end;gap:12px')}>
-        <span style={S(`${SANS}font-size:20px;font-weight:500;white-space:nowrap`)}>EMILY FILSOOF</span>
+        <span style={S(`${SANS}font-size:17px;font-weight:500;white-space:nowrap`)}>EMILY ROSE FILSOOF</span>
         <svg aria-hidden="true" height="16" style={S('flex:1')}>
           <line x1="0" y1="14" x2="100%" y2="2" stroke={CREAM} strokeWidth="1" />
         </svg>

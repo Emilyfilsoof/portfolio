@@ -7,7 +7,7 @@
  */
 
 export const l5 = {
-  title: 'Emily Filsoof · Digital designer',
+  title: 'Emily Rose Filsoof · Digital designer',
   description:
     'Emily Rose Shereen Filsoof, digital designer in Copenhagen. Research, interaction design and websites, from the first question to the built thing.',
   cvPdf: '/cv/EmilyFilsoof_CV_2026_EN.pdf',

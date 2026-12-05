@@ -5,7 +5,7 @@
 
 export const profile = {
   name: 'Emily Rose Shereen Filsoof',
-  shortName: 'Emily Filsoof',
+  shortName: 'Emily Rose Filsoof',
   role: 'Digital designer',
   kicker: 'Product designer · UX · AI',
   positioning: 'Research, interaction, and the build.',

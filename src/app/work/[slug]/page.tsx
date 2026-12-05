@@ -19,7 +19,7 @@ export function generateMetadata({ params }: Params): Metadata {
     title: pv.p.title,
     description: pv.p.summary,
     alternates: { canonical: path },
-    openGraph: { title: `${pv.p.title} · Emily Filsoof`, description: pv.p.summary, url: path, type: 'article', images: [{ url: '/opengraph-image.png', width: 1200, height: 630 }] },
+    openGraph: { title: `${pv.p.title} · Emily Rose Filsoof`, description: pv.p.summary, url: path, type: 'article', images: [{ url: '/opengraph-image.png', width: 1200, height: 630 }] },
   };
 }
 
