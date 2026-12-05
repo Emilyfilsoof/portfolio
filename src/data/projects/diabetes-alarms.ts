@@ -54,7 +54,7 @@ export const diabetesAlarms: Project = {
     {
       kind: 'prose',
       label: 'The problem',
-      heading: 'The alarm is necessary. Its modality is not.',
+      heading: 'The alarms go off whether the moment allows it or not',
       paragraphs: [
         'CGM alarms warn through sound, vibration and notification, and they arrive whether or not the situation allows for them. Frequent or irrelevant alarms produce alarm fatigue, which leads people to ignore or switch off alarms that matter.',
         'Existing technology follows a biomedical logic: the user adapts to the device. Our participants live between that logic and two others, the bodily and the social, and the alarms are where the three collide.',
@@ -77,7 +77,7 @@ export const diabetesAlarms: Project = {
     {
       kind: 'prose',
       label: 'Method',
-      heading: 'Three future workshops, one participant at a time',
+      heading: 'Future workshops with three women living with Type 1 diabetes',
       paragraphs: [
         'We invited three women aged 20 to 30 who have lived with Type 1 diabetes for years and use CGM, and ran individual hour-long sessions in the future workshop format: critique, dream, design.',
         'The materials were built from existing research on the tensions of everyday life with CGM: statements to select from, symbols, situation cards, and prepared “what if” questions: what if you got no notifications? what if the technology were caring? what if it took account of the situation you were in?',
@@ -108,7 +108,7 @@ export const diabetesAlarms: Project = {
     {
       kind: 'prose',
       label: 'Analysis',
-      heading: 'Three themes',
+      heading: 'Three themes from the workshops',
       paragraphs: [
         '(In)visibility. All three participants picked the same statement as most recognisable: that people do not understand the invisible work of keeping diabetes in check, and that it can feel lonely. But visibility cuts both ways: they also want the condition to take up as little room as possible.',
         'Context. Some situations make a piercing alarm impossible: a lecture hall, a theatre, a meeting. Since the alarms cannot be tuned to the situation, the phone gets switched off entirely, with real clinical risk.',
@@ -163,9 +163,9 @@ export const diabetesAlarms: Project = {
     {
       kind: 'prose',
       label: 'The catalogue',
-      heading: 'Seven alarms, one visual system',
+      heading: 'A catalogue of seven alarms',
       paragraphs: [
-        'Seven, not one. The catalogue deliberately refuses a universal solution: it treats context as something negotiated in practice, and offers significantly different designs so that different people, in different rooms, can find one that fits.',
+        'We made seven alarms on purpose. Context is negotiated in practice, so the catalogue offers clearly different designs, and different people in different rooms can find one that fits.',
         'The physical catalogue became more than documentation of the concepts. Its graphic language (colour, typography, composition and contextual imagery) brings seven very different alarm behaviours into one coherent design system. Each concept is presented in the situation it was designed for, making the catalogue itself part of how the design argument is communicated.',
         'GlowCue runs against the grain of the others. Where most concepts work by making the alarm less conspicuous, it makes monitoring visible and shared, holding onto the tension between visibility and invisibility that emerged in the workshops.',
       ],
@@ -234,9 +234,9 @@ export const diabetesAlarms: Project = {
     {
       kind: 'prose',
       label: 'Prototyping',
-      heading: 'From concepts to physical behaviour',
+      heading: 'Prototyping with Arduino and light',
       paragraphs: [
-        'The catalogue was not only a speculative presentation. Selected alarm principles were explored through physical computing and material prototyping, including light-based feedback and Arduino-driven experiments.',
+        'Alongside the catalogue, we explored selected alarm principles through physical computing and material prototyping, including light-based feedback and Arduino experiments.',
         'Working physically made the modality question tangible: instead of asking only what an alarm should look like, we could explore how quietly it could enter a room, how attention might be directed without sound, and when an ambient signal becomes noticeable enough to act on.',
       ],
     },
@@ -271,11 +271,11 @@ export const diabetesAlarms: Project = {
     {
       kind: 'prose',
       label: 'Evaluation',
-      heading: 'The Expo, and the objections',
+      heading: 'What people said at the ITU Expo',
       paragraphs: [
         'We showed the catalogue at the ITU Expo alongside an interactive prototype of one alarm, collected written feedback from visitors, and did a semi-structured walkthrough of the catalogue with one of our co-design participants.',
         'What worked: the invisibility of the alarms, which matched our participant’s wish to remain invisibly ill, and the situational adaptation, which she thought could genuinely reduce stress. DeskCue was singled out: “it would be a hit at my work at the Danish Diabetes Association”. Expo visitors read the approach as ambient and slow technology.',
-        'What did not: constant visual signals risk becoming a new layer of stress, and some designs have a learning curve. How would FeatherCue distinguish high from low blood sugar? Visitors also asked whether people would remember to bring the alarms with them, and whether so many options would overwhelm. We reported those objections rather than resolving them; the catalogue is a proof of concept and a frame for further work, not a finished product.',
+        'What did not: constant visual signals risk becoming a new layer of stress, and some designs have a learning curve. How would FeatherCue distinguish high from low blood sugar? Visitors also asked whether people would remember to bring the alarms with them, and whether so many options would overwhelm. We reported these objections in the project instead of solving them. The catalogue is a proof of concept and a starting point for further work.',
       ],
     },
     {
@@ -291,7 +291,7 @@ export const diabetesAlarms: Project = {
         'Sketching and physical prototyping',
         'Exhibition evaluation and semi-structured walkthrough',
       ],
-      tools: ['Physical prototyping materials', 'Printed catalogue', 'Sketching', 'Interviews'],
+      tools: ['Arduino', 'Physical prototyping materials', 'Printed catalogue'],
     },
   ],
 };

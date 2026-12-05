@@ -53,7 +53,7 @@ export const clientWork: ClientProject[] = [
     href: 'https://vingetogvaerksted.dk',
     linkLabel: 'vingetogvaerksted.dk',
     summary:
-      "DSB's public project site for the new S-train depot in Vinge. Residents follow the local plan, the environmental impact assessment, public meetings and the timeline towards 2032 in one place.",
+      "DSB’s public project site for the new S-train depot in Vinge. Residents follow the local plan, the environmental impact assessment, public meetings and the timeline towards 2032 in one place.",
     meta: [
       {
         term: 'Role',
@@ -98,9 +98,9 @@ export const clientWork: ClientProject[] = [
     id: 'green-log',
     index: 'C/02',
     year: '2026',
-    roles: 'Product design, onboarding, front-end',
+    roles: 'Product design, Onboarding, Front-end',
     ground: '#d7e0cf',
-    client: 'Beregn Handling',
+    client: 'BeregnHandling.NU',
     via: 'via Duus Partners',
     title: 'The Green Log',
     href: 'https://beregnhandling.nu/da/thegreenlog',
@@ -166,7 +166,7 @@ export const clientWork: ClientProject[] = [
   {
     id: 'bkn',
     index: 'C/03',
-    year: '2025-26',
+    year: '2025 / now',
     roles: 'Information architecture, Webflow, CMS',
     ground: '#efdcc8',
     client: 'Bæredygtigt Kulturliv NU',
@@ -191,7 +191,7 @@ export const clientWork: ClientProject[] = [
       },
       {
         term: 'Running the site',
-        detail: 'Publish and maintain content in the CMS as part of my role as digital designer.',
+        detail: 'Day-to-day publishing and maintenance in the CMS, as part of my role as digital designer.',
       },
     ],
     shots: [
@@ -232,7 +232,7 @@ export const clientWork: ClientProject[] = [
     href: 'https://hairholic.co',
     linkLabel: 'hairholic.co',
     summary:
-      'Webshop for a Copenhagen hair brand selling raw hair, wigs and lace products. The shop is built around real client looks, so customers can see the hair on people before they buy.',
+      'A webshop for a Copenhagen hair brand selling raw hair, wigs and lace products. The shop is built around real client looks, so customers can see the hair on people before they buy.',
     meta: [
       { term: 'Role', detail: 'Design and development' },
       { term: 'Built in', detail: 'Shopify, Liquid, CSS, JavaScript' },
@@ -249,7 +249,7 @@ export const clientWork: ClientProject[] = [
       },
       {
         term: 'Social proof',
-        detail: "Client reviews styled as Instagram messages, and follow cards for the brand's channels.",
+        detail: "Client reviews styled as Instagram messages, and follow cards for the brand’s channels.",
       },
     ],
     shots: [

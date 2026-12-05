@@ -20,7 +20,7 @@ export const breathingTheCity: Project = {
     { term: 'Year', detail: '2026' },
     { term: 'Context', detail: 'MSc thesis, Digital Design and Interactive Technologies, ITU' },
     { term: 'Supervisor', detail: 'Vasiliki Tsaknaki' },
-    { term: 'Work', detail: 'Individual: design, making, deployment and analysis' },
+    { term: 'Work', detail: 'Individual project: design, making, deployment and analysis' },
     { term: 'Approach', detail: 'Research through Design, autobiographical inquiry, situated deployment' },
     { term: 'Materials', detail: 'Deadstock cotton, elastic' },
   ],
@@ -51,7 +51,7 @@ export const breathingTheCity: Project = {
     {
       kind: 'prose',
       label: 'Starting point',
-      heading: 'My own runs, as the first site of inquiry',
+      heading: 'Starting with my own runs',
       paragraphs: [
         'I run the loop around Peblinge Sø like a lot of people in Copenhagen. The project began there, with three autobiographical runs under different conditions of traffic, weather and crowding, and in-situ notes taken immediately afterwards.',
         'Two patterns came out of them. Running produces a kind of mental bubble: attention goes to pace, breath and route, and the surroundings recede. And the water produces an illusion of fresh air: the visual openness of the lakeside reads as freshness whether or not the air is any better. Two short interviews with other runners on the same route showed the same orientation, so it was not only mine.',
@@ -93,7 +93,7 @@ export const breathingTheCity: Project = {
     },
     {
       kind: 'prose',
-      heading: 'Three scarves as physical hypotheses',
+      heading: 'Testing resistance with three scarves',
       paragraphs: [
         'I tested resistance with what was already at hand. A thick wool scarf made breathing immediately noticeable, but soon dominated attention; a thin scarf disappeared from awareness. An intermediate scarf worked better because shifting it during the run kept the sensation from stabilising.',
         'That variation also exposed a problem: adjusting fabric became a task in itself. The useful finding was not that breathing needed to be harder, but that change could sustain attention without taking over the experience.',
@@ -196,7 +196,7 @@ export const breathingTheCity: Project = {
     },
     {
       kind: 'split',
-      label: 'Two protocols, one variable',
+      label: 'Two protocols that differ in one thing',
       left: {
         label: 'Protocol 1 · aligned',
         paragraphs: [
@@ -207,7 +207,7 @@ export const breathingTheCity: Project = {
       right: {
         label: 'Protocol 2 · reversed',
         paragraphs: [
-          'Same route, same mask, same instruction card. Only the colouring of the map was inverted, so restriction arrived at the water and ease at the traffic. The manipulation sat in the map, not in the instruction.',
+          'Same route, same mask, same instruction card. Only the colouring of the map was inverted, so restriction arrived at the water and ease at the traffic.',
           'This produced a conflict Protocol 1 could not: the visual field opened at the water while the breathing body was constrained. All four participants described the split, and in describing it, discovered an expectation they had never articulated.',
         ],
       },
@@ -234,7 +234,7 @@ export const breathingTheCity: Project = {
       label: 'The finding',
       heading: 'Bodily ease is not evidence of air quality',
       paragraphs: [
-        'The most consequential result came from the traffic zones. When easier nasal breathing arrived at the bridges, the body stopped signalling resistance even though the place itself had not improved. Felt ease and environmental quality came apart.',
+        'The most consequential result came from the traffic zones. When easier nasal breathing arrived at the bridges, the body stopped signalling resistance even though the place itself had not improved.',
         'Three participants also described becoming less attentive to their surroundings when the body was not challenged. The open nasal channel made smell more present (warm asphalt, exhaust, dust), revealing that easier breathing could coexist with an unpleasant atmosphere.',
       ],
     },
@@ -305,8 +305,9 @@ export const breathingTheCity: Project = {
         'Probe-inspired situated deployment',
         'Body maps and soma trajectory sheets',
         'Post-run semi-structured interviews',
+        'Thematic analysis',
       ],
-      tools: ['Deadstock cotton and elastic', 'Sewing by hand', 'Sketching', 'Thematic analysis'],
+      tools: ['Deadstock cotton and elastic', 'Printed maps, cards and body-map sheets'],
     },
   ],
 };

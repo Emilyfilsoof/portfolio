@@ -17,7 +17,7 @@ export const ambientMotionPainter: Project = {
   meta: [
     { term: 'Year', detail: '2025' },
     { term: 'Context', detail: 'Programming Experimental Interactions, ITU' },
-    { term: 'Work', detail: 'Individual: concept, code and visual system' },
+    { term: 'Work', detail: 'Individual project: concept, code and visual system' },
     { term: 'Built with', detail: 'p5.js, MQTT (mqtt.min.js), device camera and motion sensors' },
     { term: 'Output', detail: 'Live desktop canvas and clean high-resolution PNG exports' },
   ],
@@ -106,9 +106,9 @@ export const ambientMotionPainter: Project = {
     {
       kind: 'prose',
       label: 'Process',
-      heading: 'Five decisions the material forced',
+      heading: 'Five decisions along the way',
       paragraphs: [
-        'The project developed through branching experiments rather than a plan. Five decisions did the structural work. Each one arrived because the system behaved unexpectedly, not because it was scheduled.',
+        'The project developed through branching experiments instead of a fixed plan. Five decisions shaped it, and each one came from the system behaving in a way I had not expected.',
       ],
     },
 {
@@ -138,7 +138,7 @@ export const ambientMotionPainter: Project = {
         {
           term: '05 · A clean export',
           detail:
-            'Hiding the interface before saving (a two-frame rendering trick plus hiding the DOM overlays) made the output an exhibitable artwork rather than a screenshot.',
+            'Hiding the interface before saving (a two-frame rendering trick plus hiding the DOM overlays) made each export a clean image of the painting, without the interface.',
         },
       ],
     },
@@ -189,7 +189,7 @@ export const ambientMotionPainter: Project = {
       label: 'Limits',
       heading: 'What it does not do',
       paragraphs: [
-        'Averaging the camera image reduces detail: the system trades fidelity for atmosphere, deliberately, but it cannot represent. Motion input varies between people and environments, so responsiveness is not consistent.',
+        'Averaging the camera image reduces detail: the system deliberately trades fidelity for atmosphere. Motion input varies between people and environments, so responsiveness is not consistent.',
         'There is no explicit state control. Painting begins as soon as camera access is granted, motion becomes active only once motion permissions are given, and the canvas has no reset or undo. Every session is irreversible.',
         'Next: multiple phones contributing to one shared canvas, richer brush models through shaders or textures, and exposing the mapping parameters during interaction so the expressive space can be explored live.',
       ],
@@ -200,7 +200,7 @@ export const ambientMotionPainter: Project = {
       context: 'Programming Experimental Interactions, IT University of Copenhagen, December 2025.',
       methods: [
         'Material-driven experimentation',
-        'Branching prototypes rather than linear planning',
+        'Branching prototypes instead of a linear plan',
         'Camera and sensor calibration tests',
       ],
       tools: ['p5.js', 'MQTT (mqtt.min.js)', 'JavaScript', 'Figma'],

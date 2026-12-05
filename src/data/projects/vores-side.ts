@@ -8,8 +8,8 @@ import type { Project } from '../types';
 export const voresSide: Project = {
   slug: 'vores-side',
   index: '01',
-  title: 'Case at Danmarks Radio',
-  subtitle: 'Vores Side: from personalisation to participation',
+  title: 'Vores Side',
+  subtitle: 'From personalisation to participation',
   year: '2025',
   context: 'DR · ITU · group project',
   disciplines: ['UX design', 'User research', 'Digital product design'],
@@ -49,18 +49,18 @@ export const voresSide: Project = {
     },
     {
       kind: 'split',
-      label: 'The brief, and the reframe',
+      label: 'The brief and our reframe',
       left: {
         label: 'What DR asked',
         paragraphs: [
-          'DR has one login across DRTV, DR LYD and DR Nyheder, and a goal of reaching 8 out of 10 people in Denmark through its digital platforms. The login saves viewing and listening activity and gives DR a stronger data foundation, but the platforms still operate separately.',
+          'DR has one login across DRTV, DR LYD and DR Nyheder, and a goal of reaching 8 out of 10 people in Denmark through its digital platforms. The login saves viewing and listening activity and gives DR a stronger data foundation, but the platforms still operate separately. The brief: how might DR use its existing login solution to strengthen digital cohesion across its main platforms, while also making the login experience feel valuable and engaging for users?',
           'The brief, as presented, was cohesion: get more people to log in, and make the three platforms feel like one service.',
         ],
       },
       right: {
         label: 'What we asked instead',
         paragraphs: [
-          'How might DR use its existing login solution to strengthen digital cohesion across its main platforms, while also making the login experience feel valuable and engaging for users?',
+          'What would make logging in worth doing at all for a publicly funded broadcaster? The interviews pointed us towards participation.',
           'That moved the project from interface optimisation to a public-service question. Login is the point where a licence-funded institution asks something of a citizen, so it has to give something back that a commercial platform would not.',
         ],
       },
@@ -68,7 +68,7 @@ export const voresSide: Project = {
     {
       kind: 'prose',
       label: 'Research',
-      heading: 'Two expert interviews at DR, twenty-five with its users',
+      heading: 'Interviews with DR and 25 of its users',
       paragraphs: [
         'We interviewed DR’s Product Manager, who described login as underused and often experienced as annoying, and later DR’s Media Analyst, who explained how little DR knows about users who are not logged in, and how carefully DR has to handle data as a non-commercial institution.',
         'In parallel we ran semi-structured interviews with 25 people aged 18 to 30, DR’s stated target group, about their media habits and their view of the login. The dominant response to logging in was irritation: DR had always been freely available, so why the gate?',
@@ -168,7 +168,7 @@ export const voresSide: Project = {
     },
     {
       kind: 'split',
-      label: 'The login, before and after',
+      label: 'The login before and after',
       left: {
         label: 'Before',
         paragraphs: [
@@ -196,7 +196,7 @@ export const voresSide: Project = {
     {
       kind: 'prose',
       label: 'Cohesion',
-      heading: 'One footer, three identities',
+      heading: 'A shared footer across the three apps',
       paragraphs: [
         'To make the three apps feel like one service we unified the footer across DRTV, DR LYD and DR Nyheder, with Vores Side reachable from the same place in each. The layout of Vores Side is identical on all three; only the platform colour changes, so the apps stay recognisable without flattening into one another.',
       ],
@@ -204,7 +204,7 @@ export const voresSide: Project = {
     {
       kind: 'prose',
       label: 'Evaluation',
-      heading: 'Four sessions, and a pitch to DR',
+      heading: 'Testing with four users and pitching to DR',
       paragraphs: [
         'The prototype was tested with four users aged 18 to 30: task-based usability first, then a short interview about motivation and perceived value. Navigation held up: the interface relies only on scrolling and tapping, and participants found the voting mechanism immediately.',
         'The concept landed as intended. Participants described logging in as taking part rather than being counted, and said the experience would make them more likely to return. We then presented Vores Side to DR with a walkthrough of the prototype.',
@@ -218,9 +218,9 @@ export const voresSide: Project = {
     {
       kind: 'prose',
       label: 'What it required',
-      heading: 'The organisational condition we could not design away',
+      heading: 'What DR would need to change',
       paragraphs: [
-        'Vores Side only works if DR acts on what users send back. Login currently sits with product and data teams; weekly themes, voting and feedback need editorial ownership as well, and a definition of engagement that is not clicks. We said so in the report rather than presenting the concept as self-sufficient. Participation that is never answered is decoration.',
+        'Vores Side only works if DR acts on what users send back. Login currently sits with product and data teams; weekly themes, voting and feedback need editorial ownership as well, and a definition of engagement that is not clicks. We pointed this out in the report, because the concept depends on it.',
       ],
     },
     {
@@ -235,7 +235,7 @@ export const voresSide: Project = {
         'Sketching and iterative Figma prototyping',
         'Usability testing and qualitative evaluation with 4 users',
       ],
-      tools: ['Figma', 'Semi-structured interviews', 'Affinity-style synthesis'],
+      tools: ['Figma'],
     },
   ],
 };
