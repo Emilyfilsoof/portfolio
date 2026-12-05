@@ -43,10 +43,38 @@ export default function MobRuntime() {
       });
     }
 
-    // ---- projects: a pile of sheets you drag ----
+    /** A tap that turned into a drag must not also open the link. */
+    const blockClickAfterDrag = (el: HTMLElement, moved: () => boolean) =>
+      on(el, 'click', (ev: MouseEvent) => {
+        if (moved()) {
+          ev.preventDefault();
+          ev.stopPropagation();
+        }
+      });
+    const zoomOf = () => parseFloat(getComputedStyle(root).zoom || '1') || 1;
+    /** Once, when it first comes into view: a small nudge that says "this moves". */
+    const nudgeOnce = (target: () => HTMLElement | undefined, frames: (base: string) => Keyframe[]) => {
+      if (noMotion || !('IntersectionObserver' in window)) return;
+      const el0 = target();
+      if (!el0) return;
+      const io = new IntersectionObserver(
+        (es) => {
+          if (!es.some((e) => e.isIntersecting)) return;
+          io.disconnect();
+          const el = target();
+          if (!el || typeof el.animate !== 'function') return;
+          el.animate(frames(el.style.transform || ''), { duration: 1100, delay: 450, easing: 'cubic-bezier(.45,0,.3,1)' });
+        },
+        { threshold: 0.6 },
+      );
+      io.observe(el0);
+      ios.push(io);
+    };
+    const ios: IntersectionObserver[] = [];
+
+    // ---- projects: a pile of sheets; drag one away, tap the top one to open it ----
     root.querySelectorAll<HTMLElement>('.mpile').forEach((pile) => {
       const sec = pile.closest('.msec')!;
-      const tabs = [...sec.querySelectorAll<HTMLElement>('.mtab')];
       const cards = [...pile.querySelectorAll<HTMLElement>('.mcard')];
       const n = cards.length;
       const POSE = [
@@ -67,21 +95,12 @@ export default function MobRuntime() {
           c.style.opacity = '1';
           c.style.transform = `translate(${p[0]}px,${p[1]}px) rotate(${p[2]}deg)`;
           c.style.pointerEvents = pos === 0 ? 'auto' : 'none';
-        });
-        tabs.forEach((t, k) => {
-          t.classList.toggle('on', k === cur);
-          t.setAttribute('aria-pressed', String(k === cur));
+          c.tabIndex = pos === 0 ? 0 : -1;
+          c.setAttribute('aria-hidden', String(pos !== 0));
         });
         show(sec, cur);
       };
       layout(true);
-      tabs.forEach((t, k) =>
-        on(t, 'click', () => {
-          if (busy) return;
-          cur = (k + n) % n;
-          layout(false);
-        }),
-      );
       cards.forEach((c) => {
         let sx = 0;
         let sy = 0;
@@ -90,10 +109,13 @@ export default function MobRuntime() {
         let drag = false;
         let id = -1;
         let axis = '';
+        let movedFlag = false;
+        blockClickAfterDrag(c, () => movedFlag || busy);
         on(c, 'pointerdown', (ev: PointerEvent) => {
           if (busy) return;
           drag = true;
           axis = '';
+          movedFlag = false;
           id = ev.pointerId;
           sx = ev.clientX;
           sy = ev.clientY;
@@ -103,10 +125,12 @@ export default function MobRuntime() {
         });
         on(c, 'pointermove', (ev: PointerEvent) => {
           if (!drag || ev.pointerId !== id) return;
-          const mx = ev.clientX - sx;
-          const my = ev.clientY - sy;
+          const z = zoomOf();
+          const mx = (ev.clientX - sx) / z;
+          const my = (ev.clientY - sy) / z;
           if (!axis && (Math.abs(mx) > 6 || Math.abs(my) > 6)) {
             axis = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+            movedFlag = true;
             if (axis === 'x') {
               try {
                 c.setPointerCapture(id);
@@ -149,14 +173,24 @@ export default function MobRuntime() {
         on(c, 'pointerup', end);
         on(c, 'pointercancel', end);
       });
+      nudgeOnce(
+        () => cards[cur],
+        (base) => [
+          { transform: base },
+          { transform: `translate(-34px,3px) rotate(-5deg)` },
+          { transform: `translate(10px,1px) rotate(0deg)` },
+          { transform: base },
+        ],
+      );
     });
 
-    // ---- websites: a phone you scroll with your thumb ----
-    const ios: IntersectionObserver[] = [];
+    // ---- websites: a phone you scroll with your thumb; swipe for the next site, tap to open ----
     const rafs: number[] = [];
     root.querySelectorAll<HTMLElement>('.mphone').forEach((ph, pi) => {
       const sec = ph.closest('.msec');
       const scr = [...ph.querySelectorAll<HTMLElement>('.mscr')];
+      const n = scr.length;
+      const title = sec?.querySelector('[data-stitle]');
       let act = 0;
       const st = scr.map((x) => {
         const img = x.querySelector<HTMLElement>('.mtall')!;
@@ -167,6 +201,11 @@ export default function MobRuntime() {
         s.img.style.transform = `translate3d(0,${s.y.toFixed(1)}px,0)`;
       };
       let dragging = false;
+      let axis = '';
+      let movedFlag = false;
+      let pid = -1;
+      let sx = 0;
+      let sy = 0;
       let py = 0;
       let vy = 0;
       let lastT = 0;
@@ -175,12 +214,39 @@ export default function MobRuntime() {
       let hold = 0;
       let seen = false;
       let prev = 0;
+      const select = (i: number) => {
+        act = (i + n) % n;
+        scr.forEach((x, k) => {
+          x.classList.toggle('on', k === act);
+          x.style.transform = '';
+          if (x.tagName === 'A') {
+            (x as HTMLAnchorElement).tabIndex = k === act ? 0 : -1;
+            x.setAttribute('aria-hidden', String(k !== act));
+          }
+        });
+        const im = st[act].img;
+        if (!im.getAttribute('src') && im.dataset.src) im.setAttribute('src', im.dataset.src);
+        st[act].y = 0;
+        vy = 0;
+        dirn = -1;
+        hold = 900;
+        put(act);
+        if (sec) {
+          const c = sec.querySelector('[data-count]');
+          if (c) c.textContent = String(act + 1).padStart(2, '0') + ' / 04';
+        }
+        if (title) title.textContent = scr[act].getAttribute('data-title') ?? '';
+        // load the next one ahead, so a swipe never shows an empty screen
+        const nx = st[(act + 1) % n].img;
+        if (!nx.getAttribute('src') && nx.dataset.src) nx.setAttribute('src', nx.dataset.src);
+      };
+      scr.forEach((x) => blockClickAfterDrag(x, () => movedFlag));
       const loop = (t: number) => {
         rafs[pi] = 0;
         const dt = Math.min(50, t - (prev || t));
         prev = t;
         const s = st[act];
-        if (!dragging) {
+        if (!dragging || axis === 'x') {
           if (Math.abs(vy) > 0.02) {
             s.y += vy * dt;
             vy *= 0.94;
@@ -213,19 +279,37 @@ export default function MobRuntime() {
       };
       on(ph, 'pointerdown', (ev: PointerEvent) => {
         dragging = true;
+        axis = '';
+        movedFlag = false;
+        sx = ev.clientX;
+        sy = ev.clientY;
         py = ev.clientY;
         vy = 0;
         lastT = performance.now();
-        try {
-          ph.setPointerCapture(ev.pointerId);
-        } catch {
-          /* ignore */
-        }
+        pid = ev.pointerId;
       });
       on(ph, 'pointermove', (ev: PointerEvent) => {
         if (!dragging) return;
+        const z = zoomOf();
+        const mx = (ev.clientX - sx) / z;
+        const my = (ev.clientY - sy) / z;
+        if (!axis && (Math.abs(mx) > 6 || Math.abs(my) > 6)) {
+          axis = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+          movedFlag = true;
+          // Capture only once it is a drag, so a plain tap still reaches the link.
+          try {
+            ph.setPointerCapture(pid);
+          } catch {
+            /* ignore */
+          }
+        }
+        if (axis === 'x') {
+          scr[act].style.transition = 'none';
+          scr[act].style.transform = `translate3d(${(mx * 0.6).toFixed(1)}px,0,0)`;
+          return;
+        }
+        if (axis !== 'y') return;
         const s = st[act];
-        const z = parseFloat(getComputedStyle(root).zoom || '1') || 1;
         const d = (ev.clientY - py) / z;
         py = ev.clientY;
         const now = performance.now();
@@ -234,34 +318,28 @@ export default function MobRuntime() {
         s.y = Math.max(s.min, Math.min(0, s.y + d));
         put(act);
       });
-      const up = () => {
+      const up = (ev: PointerEvent) => {
         if (!dragging) return;
         dragging = false;
+        if (axis === 'x') {
+          const mx = (ev.clientX - sx) / zoomOf();
+          const el = scr[act];
+          el.style.transition = noMotion ? 'none' : 'transform .3s cubic-bezier(.2,.8,.2,1)';
+          el.style.transform = '';
+          if (Math.abs(mx) > 50) select(act + (mx < 0 ? 1 : -1));
+        }
         idleUntil = performance.now() + 2500;
         start();
       };
       on(ph, 'pointerup', up);
       on(ph, 'pointercancel', up);
-      if (sec)
-        sec.querySelectorAll<HTMLElement>('.mlogo').forEach((b) =>
-          on(b, 'click', () => {
-            const i = +b.getAttribute('data-i')!;
-            act = i;
-            sec.querySelectorAll('.mlogo').forEach((x, k) => {
-              x.classList.toggle('on', k === i);
-              x.setAttribute('aria-pressed', String(k === i));
-            });
-            scr.forEach((x, k) => x.classList.toggle('on', k === i));
-            const im = st[i].img;
-            if (!im.getAttribute('src') && im.dataset.src) im.setAttribute('src', im.dataset.src);
-            st[i].y = 0;
-            vy = 0;
-            dirn = -1;
-            hold = 900;
-            put(i);
-            show(sec, i);
-          }),
+      if (scr.length > 1) {
+        select(0);
+        nudgeOnce(
+          () => scr[act],
+          () => [{ transform: 'none' }, { transform: 'translate3d(-26px,0,0)' }, { transform: 'translate3d(6px,0,0)' }, { transform: 'none' }],
         );
+      }
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(
           (es) =>

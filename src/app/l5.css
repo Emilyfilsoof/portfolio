@@ -450,9 +450,19 @@ a:focus-visible {
 }
 .mscr {
   opacity: 0;
+  pointer-events: none;
   transition: opacity 0.45s ease;
 }
 .mscr.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.mcard,
+.mscr {
+  -webkit-tap-highlight-color: transparent;
+}
+.mcard:hover,
+.mscr:hover {
   opacity: 1;
 }
 .mlogo {

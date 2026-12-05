@@ -12,11 +12,8 @@ import {
   MUTE,
   S,
   SANS,
-  SubList,
   pad2,
-  projectSub,
   projectViews,
-  siteSub,
   siteViews,
   size,
 } from './kit';
@@ -166,62 +163,28 @@ function About() {
   );
 }
 
-function Info({ i, kind, title, meta, rows, href }: { i: number; kind: 'project' | 'website'; title: string; meta: string; rows: [string, string][]; href: string }) {
-  return (
-    <div className="minfo" style={i === 0 ? undefined : { display: 'none' }}>
-      {kind === 'website' && (
-        <div style={S(`${SANS}font-size:22px;font-weight:500;text-transform:uppercase;line-height:1.15;margin-bottom:6px`)}>{title}</div>
-      )}
-      <div style={S(`${LABEL};color:${MUTE}`)}>{meta}</div>
-      <div style={S(`margin-top:12px;${LABEL}`)}>
-        <SubList rows={rows} col={26} />
-      </div>
-      <div style={S('margin-top:16px')}>
-        <Link href={href} style={S(MOB_BTN)}>
-          Open {kind}
-        </Link>
-      </div>
-    </div>
-  );
-}
-
-function Tabs({ titles }: { titles: string[] }) {
-  return (
-    <>
-      {titles.map((t, i) => (
-        <button
-          key={t}
-          type="button"
-          className="mtab"
-          data-i={i}
-          aria-label={`Show ${t}`}
-          style={S(
-            `appearance:none;background:none;border:0;margin:0;color:inherit;cursor:pointer;flex:1;padding:10px 0 0;border-top:1.5px solid ${INK};${MONO}font-size:15px;letter-spacing:.04em;text-align:left`,
-          )}
-        >
-          {pad2(i + 1)}
-        </button>
-      ))}
-    </>
-  );
-}
-
 const CW = 300;
 const CH = 372;
+
+/** Small mono note on a sheet or under the phone, telling you what you can do. */
+const HINT = `${MONO}font-size:11px;color:${MUTE}`;
 
 function Projects() {
   const pvs = projectViews();
   return (
-    <section id="m-projects" className="msec" style={S('position:relative;height:1030px;overflow:hidden;scroll-margin-top:52px')}>
+    <section id="m-projects" className="msec" style={S('position:relative;height:640px;overflow:hidden;scroll-margin-top:52px')}>
       <h2 style={S(`position:absolute;left:0;right:0;top:44px;margin:0;text-align:center;${BIG(62)}`)}>PROJECTS</h2>
       <div className="mpile" style={S(`position:absolute;left:0;right:0;top:130px;height:${CH + 60}px`)}>
         {pvs.map((pv, i) => (
-          <div
+          <Link
             key={pv.p.slug}
+            href={`/work/${pv.p.slug}`}
             className="mcard"
             data-i={i}
+            draggable={false}
+            aria-label={`Open ${pv.p.title}`}
             style={S(
-              `position:absolute;left:50%;top:22px;width:${CW}px;height:${CH}px;margin-left:-${CW / 2}px;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 1px 0 rgba(28,26,24,.06),0 12px 26px rgba(28,26,24,.16);will-change:transform`,
+              `position:absolute;left:50%;top:22px;width:${CW}px;height:${CH}px;margin-left:-${CW / 2}px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:inherit;box-shadow:0 1px 0 rgba(28,26,24,.06),0 12px 26px rgba(28,26,24,.16);will-change:transform`,
             )}
           >
             <div
@@ -236,7 +199,7 @@ function Projects() {
                 <Img
                   name={pv.v.card}
                   alt=""
-                  style={S(`display:block;width:100%;height:100%;object-fit:${pv.v.card === 'dr-logo' ? 'contain;background:#fff' : 'cover'}`)}
+                  style={S(`display:block;width:100%;height:100%;-webkit-user-drag:none;object-fit:${pv.v.card === 'dr-logo' ? 'contain;background:#fff' : 'cover'}`)}
                 />
               </div>
               <div style={S(`position:relative;margin-top:14px;${SANS}font-size:25px;font-weight:500;text-transform:uppercase;line-height:1.05`)}>
@@ -245,21 +208,17 @@ function Projects() {
               <p style={S("position:relative;margin:10px 0 0;font-family:'Instrument Serif',serif;font-style:italic;font-size:20px;line-height:1.15")}>
                 {pv.v.ghost.join(' ')}
               </p>
+              <span style={S(`position:absolute;left:18px;right:18px;bottom:14px;display:flex;justify-content:space-between;${HINT}`)}>
+                <span>{pv.v.homeMeta}</span>
+                <span style={S(`color:${INK}`)}>Open ↗</span>
+              </span>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
       <div style={S(`position:absolute;left:24px;right:24px;top:${130 + CH + 72}px;display:flex;justify-content:space-between;${LABEL}`)}>
         <span data-count="1">01 / 04</span>
         <span style={S(`color:${MUTE}`)}>Drag the sheet →</span>
-      </div>
-      <div style={S(`position:absolute;left:24px;right:24px;top:${130 + CH + 112}px;display:flex;gap:10px`)}>
-        <Tabs titles={pvs.map((pv) => pv.p.title)} />
-      </div>
-      <div style={S(`position:absolute;left:24px;right:24px;top:${130 + CH + 176}px`)}>
-        {pvs.map((pv, i) => (
-          <Info key={pv.p.slug} i={i} kind="project" title={pv.p.title} meta={pv.v.homeMeta} rows={projectSub(pv)} href={`/work/${pv.p.slug}`} />
-        ))}
       </div>
     </section>
   );
@@ -289,17 +248,40 @@ export function PhoneFrame({ children, style }: { children: React.ReactNode; sty
   );
 }
 
-export function PhoneScreen({ name, alt, on, i }: { name: string; alt: string; on: boolean; i: number }) {
-  return (
-    <div className={`mscr sc${i}${on ? ' on' : ''}`} style={S('position:absolute;inset:0;overflow:hidden;border-radius:26px;background:#fff')}>
-      <Img
-        name={name}
-        alt={alt}
-        className="mtall"
-        defer={!on}
-        data={{ d: phoneTravel(name) }}
-        style={{ ...S('display:block;width:100%;height:auto;will-change:transform'), pointerEvents: 'none' }}
-      />
+export function PhoneScreen({
+  name,
+  alt,
+  on,
+  i,
+  href,
+  title,
+}: {
+  name: string;
+  alt: string;
+  on: boolean;
+  i: number;
+  /** On the home page a tap on the screen opens the site's page. */
+  href?: string;
+  title?: string;
+}) {
+  const img = (
+    <Img
+      name={name}
+      alt={alt}
+      className="mtall"
+      defer={!on}
+      data={{ d: phoneTravel(name) }}
+      style={{ ...S('display:block;width:100%;height:auto;will-change:transform;-webkit-user-drag:none'), pointerEvents: 'none' }}
+    />
+  );
+  const box = S('position:absolute;inset:0;overflow:hidden;border-radius:26px;background:#fff;display:block;-webkit-touch-callout:none');
+  return href ? (
+    <Link href={href} className={`mscr sc${i}${on ? ' on' : ''}`} data-title={title} draggable={false} aria-label={`Open ${title}`} style={box}>
+      {img}
+    </Link>
+  ) : (
+    <div className={`mscr sc${i}${on ? ' on' : ''}`} style={box}>
+      {img}
     </div>
   );
 }
@@ -307,44 +289,33 @@ export function PhoneScreen({ name, alt, on, i }: { name: string; alt: string; o
 function Websites() {
   const svs = siteViews();
   return (
-    <section id="m-websites" className="msec" style={S('position:relative;height:1100px;overflow:hidden;scroll-margin-top:52px')}>
+    <section id="m-websites" className="msec" style={S(`position:relative;height:${130 + PHH + 170}px;overflow:hidden;scroll-margin-top:52px`)}>
       <h2 style={S(`position:absolute;left:0;right:0;top:44px;margin:0;text-align:center;${BIG(62)}`)}>WEBSITES</h2>
       <PhoneFrame style={`position:absolute;left:50%;top:130px;margin-left:-${PW / 2}px`}>
         {svs.map((sv, i) => (
-          <PhoneScreen key={sv.s.id} i={i} name={sv.v.phone} alt={`Screenshot of ${sv.s.title} on a phone`} on={i === 0} />
+          <PhoneScreen
+            key={sv.s.id}
+            i={i}
+            name={sv.v.phone}
+            alt={`Screenshot of ${sv.s.title} on a phone`}
+            on={i === 0}
+            href={`/client/${sv.s.id}`}
+            title={sv.s.title}
+          />
         ))}
       </PhoneFrame>
-      <div style={S(`position:absolute;left:0;right:0;top:${130 + PHH + 12}px;text-align:center;${LABEL}font-size:11px;color:${MUTE}`)}>
-        Drag inside the phone to scroll
+      <div style={S(`position:absolute;left:24px;right:24px;top:${130 + PHH + 26}px;display:flex;justify-content:space-between;${LABEL}`)}>
+        <span data-count="1">01 / 04</span>
+        <span style={S(`color:${MUTE}`)}>Swipe the phone →</span>
       </div>
-      <div style={S(`position:absolute;left:24px;right:24px;top:${130 + PHH + 44}px;display:grid;grid-template-columns:1fr 1fr`)}>
-        {svs.map((sv, i) => (
-          <button
-            key={sv.s.id}
-            type="button"
-            className={`mlogo${i === 0 ? ' on' : ''}`}
-            data-i={i}
-            aria-label={`Show ${sv.s.title}`}
-            style={S(
-              `appearance:none;background:none;margin:0;padding:0 6px;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:92px;border-color:${LINE};border-style:solid;border-width:0 ${i % 2 === 0 ? 1 : 0}px ${i < 2 ? 1 : 0}px 0`,
-            )}
-          >
-            <Img
-              name={sv.v.logo.src}
-              alt=""
-              style={S(`display:block;max-height:${sv.v.logo.mh}px;max-width:${sv.v.logo.mw}px;width:auto;height:auto`)}
-            />
-            <span style={S(`${MONO}font-size:10px;letter-spacing:.06em;color:${MUTE};text-transform:uppercase;text-align:center;line-height:1.35`)}>
-              {pad2(i + 1)} · {sv.s.title}
-            </span>
-          </button>
-        ))}
+      <div
+        data-stitle="1"
+        aria-live="polite"
+        style={S(`position:absolute;left:24px;right:24px;top:${130 + PHH + 66}px;text-align:center;${SANS}font-size:22px;font-weight:500;text-transform:uppercase;line-height:1.15`)}
+      >
+        {svs[0].s.title}
       </div>
-      <div style={S(`position:absolute;left:24px;right:24px;top:${130 + PHH + 44 + 196}px`)}>
-        {svs.map((sv, i) => (
-          <Info key={sv.s.id} i={i} kind="website" title={sv.s.title} meta={sv.v.homeMeta} rows={siteSub(sv)} href={`/client/${sv.s.id}`} />
-        ))}
-      </div>
+      <div style={S(`position:absolute;left:24px;right:24px;top:${130 + PHH + 100}px;text-align:center;${HINT}`)}>Tap the screen to open ↗</div>
     </section>
   );
 }
