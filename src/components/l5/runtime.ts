@@ -54,7 +54,9 @@ export function attachScramble(root: HTMLElement, mobile: boolean) {
     raf = 0;
     running.forEach((st, el) => {
       const text = orig.get(el)!;
-      const f = Math.min(14, Math.floor((now - st) / 32));
+      // The frame time can be a little earlier than the moment the run started; a
+      // negative frame made keep negative and doubled the text for one frame.
+      const f = Math.max(0, Math.min(14, Math.floor((now - st) / 32)));
       if (f >= 14) {
         el.firstChild!.nodeValue = text;
         running.delete(el);
