@@ -6,7 +6,7 @@
 export const profile = {
   name: 'Emily Rose Shereen Filsoof',
   shortName: 'Emily Filsoof',
-  role: 'Product Designer',
+  role: 'Digital designer',
   kicker: 'Product designer · UX · AI',
   positioning: 'Research, interaction, and the build.',
   location: 'Copenhagen, Denmark',
@@ -99,7 +99,7 @@ export const profile = {
     },
     {
       period: 'Sep 2022 to Jun 2024',
-      organisation: 'People-IT',
+      organisation: 'KOLLAB',
       title: 'Student Assistant, Digital Design & Communication',
       place: 'Aarhus',
       summary: '',
