@@ -77,7 +77,7 @@ export function PCard({ pv, short = false }: { pv: ProjectView; short?: boolean 
     <div
       className="paper"
       style={S(
-        `position:relative;width:600px;height:${short ? 580 : 780}px;box-sizing:border-box;padding:56px 60px 60px;overflow:hidden`,
+        `position:relative;width:600px;height:${short ? 580 : 900}px;box-sizing:border-box;padding:56px 60px 60px;overflow:hidden`,
       )}
     >
       <div style={S(`position:relative;${MONO}font-size:13px;line-height:1.7`)}>
@@ -228,7 +228,7 @@ function Projects() {
     [96, 16, 6, 1],
   ];
   return (
-    <section id="projects" data-sec="Projects" className="ppile" style={S('position:relative;height:1080px;scroll-margin-top:64px')}>
+    <section id="projects" data-sec="Projects" className="ppile" style={S('position:relative;height:1120px;scroll-margin-top:64px')}>
       <h2 style={S(`position:absolute;left:0;right:0;top:60px;margin:0;text-align:center;${BIG(200)}`)}>PROJECTS</h2>
       {pvs.map((pv, i) => {
         const [x, y, r, z] = pose[i];
@@ -241,7 +241,7 @@ function Projects() {
             data-view="View"
             className={`pcard pc${i}`}
             style={S(
-              `position:absolute;left:50%;top:220px;width:300px;height:390px;margin-left:-150px;--x:${x}px;--y:${y}px;--r:${r}deg;--z:${z}`,
+              `position:absolute;left:50%;top:220px;width:300px;height:450px;margin-left:-150px;--x:${x}px;--y:${y}px;--r:${r}deg;--z:${z}`,
             )}
           >
             <div style={S('transform:scale(0.5);transform-origin:0 0')}>
@@ -250,7 +250,7 @@ function Projects() {
           </Link>
         );
       })}
-      <div style={S('position:absolute;left:150px;right:150px;top:730px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px')}>
+      <div style={S('position:absolute;left:150px;right:150px;top:770px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px')}>
         {pvs.map((pv, i) => (
           <div key={pv.p.slug} className={`pcol pk${i}`}>
             <Link href={`/work/${pv.p.slug}`} className="toc-item">
