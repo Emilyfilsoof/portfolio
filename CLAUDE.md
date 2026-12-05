@@ -8,12 +8,14 @@ every change.
 ## Content lives in data, not in components
 
 - Copy, contact and CV: `src/data/profile.ts`
-- Homepage presentation (stats, worked with, marquee, intro words): `src/data/site-v4.ts`
+- Layout words and choices for the L5 design (big words, statements, which
+  chapters and images a page shows, CV excerpt): `src/data/l5.ts`
 - Research cases: one file per case in `src/data/projects/`, registered in `index.ts`
 - Client work: `src/data/client-work.ts`
 - A case can only be built from the block kinds in `src/data/types.ts`.
   Do not invent a new component to fit content. If something truly needs a new
-  block kind, add it to the type and to `CaseBlocks.tsx` together, and say so.
+  block kind, add it to the type and to the case pages in
+  `src/components/l5` (`plan.ts`, `DeskCase.tsx`, `MobCase.tsx`) together, and say so.
 
 ## Done means checked
 

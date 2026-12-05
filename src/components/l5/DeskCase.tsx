@@ -1,11 +1,13 @@
-import { BIG, Img, INK, LABEL, LINE, Lines, MONO, MUTE, S, SANS, STATE, pad2, size, type ProjectView, type SiteView } from './kit';
+import { BIG, Img, INK, LINE, Lines, MONO, MUTE, S, SANS, STATE, pad2, size, type ProjectView, type SiteView } from './kit';
 import { PCard } from './DeskHome';
 import { DeskNext } from './DeskParts';
 import { resolvePlan } from './plan';
 
-const CAP = `${MONO}font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:${MUTE};line-height:1.5`;
+// Subpages are read, not glanced at, so their text is larger than on the home page.
+const LABEL = `${MONO}font-size:15px;line-height:1.6;`;
+const CAP = `${MONO}font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:${MUTE};line-height:1.5`;
 const H2 = `${SANS}font-size:42px;font-weight:500;line-height:1.08;letter-spacing:-0.015em`;
-const P = `${SANS}font-size:17px;line-height:1.6`;
+const P = `${SANS}font-size:21px;line-height:1.55`;
 
 function BImg({ name, ratio, cap, alt, shadow }: { name: string; ratio?: string; cap?: string; alt?: string; shadow?: boolean }) {
   return (
@@ -118,8 +120,8 @@ function CaseBody({ pv }: { pv: ProjectView }) {
                 <div style={S(`margin-top:30px;display:grid;grid-template-columns:repeat(${nc},minmax(0,1fr));gap:32px 28px`)}>
                   {st.b.items.map((it) => (
                     <div key={it.term} style={S(`border-top:1px solid ${INK};padding-top:16px`)}>
-                      <div style={S(`${SANS}font-size:18px;font-weight:500;text-transform:uppercase;line-height:1.2`)}>{it.term}</div>
-                      <p style={S(`margin:10px 0 0;${SANS}font-size:15px;line-height:1.5`)}>{it.detail}</p>
+                      <div style={S(`${SANS}font-size:21px;font-weight:500;text-transform:uppercase;line-height:1.2`)}>{it.term}</div>
+                      <p style={S(`margin:10px 0 0;${SANS}font-size:18px;line-height:1.5`)}>{it.detail}</p>
                     </div>
                   ))}
                 </div>
@@ -142,7 +144,7 @@ function CaseBody({ pv }: { pv: ProjectView }) {
               >
                 {st.b.label && !alarms && <div style={S(`margin-bottom:24px;${LABEL};text-transform:uppercase`)}>{st.b.label}</div>}
                 <div className="paper" style={S('position:relative;padding:44px 48px;box-shadow:0 1px 2px rgba(28,26,24,.10)')}>
-                  <table style={S(`position:relative;width:100%;border-collapse:collapse;${MONO}font-size:13px;line-height:1.5;text-transform:uppercase`)}>
+                  <table style={S(`position:relative;width:100%;border-collapse:collapse;${MONO}font-size:15px;line-height:1.5;text-transform:uppercase`)}>
                     <thead>
                       <tr>
                         {st.b.head.map((h) => (
@@ -208,12 +210,12 @@ function CaseBody({ pv }: { pv: ProjectView }) {
             );
           case 'code':
             return (
-              <section key={idx} style={S('padding:120px 150px 0;display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start')}>
+              <section key={idx} style={S('padding:120px 150px 0;display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:start')}>
                 <div style={S(`${LABEL};text-transform:uppercase;padding-top:6px`)}>{st.b.label}</div>
                 <div>
                   <pre
                     style={S(
-                      `margin:0;background:#141414;color:#EDEBE6;padding:34px 38px;${MONO}font-size:14px;line-height:1.7;overflow-x:auto;white-space:pre;text-transform:none`,
+                      `margin:0;background:#141414;color:#EDEBE6;padding:34px 38px;${MONO}font-size:16px;line-height:1.7;overflow-x:auto;white-space:pre;text-transform:none`,
                     )}
                   >
                     {st.b.lines.join('\n')}
@@ -235,7 +237,7 @@ function CaseBody({ pv }: { pv: ProjectView }) {
             const col = (t: string, body: React.ReactNode) => (
               <div style={S(`border-top:1px solid ${INK};padding-top:18px`)}>
                 <div style={S(`${LABEL};text-transform:uppercase`)}>{t}</div>
-                <div style={S(`margin-top:14px;${SANS}font-size:15px;line-height:1.55`)}>{body}</div>
+                <div style={S(`margin-top:14px;${SANS}font-size:18px;line-height:1.55`)}>{body}</div>
               </div>
             );
             return (
@@ -286,15 +288,15 @@ export function DeskProject({ pv, next }: { pv: ProjectView; next: ProjectView }
           </div>
         </div>
         <div>
-          <p style={S(`margin:0;${SANS}font-size:30px;line-height:1.22;letter-spacing:-0.01em`)}>{pv.lead}</p>
+          <p style={S(`margin:0;${SANS}font-size:32px;line-height:1.22;letter-spacing:-0.01em`)}>{pv.lead}</p>
           {p.disciplines.length > 0 && (
             <div style={S(`margin-top:28px;${LABEL};text-transform:uppercase`)}>{p.disciplines.join(' · ')}</div>
           )}
           <div style={S('margin-top:34px')}>
             {extra.map((t) => (
-              <div key={t} style={S(`display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid ${LINE}`)}>
+              <div key={t} style={S(`display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid ${LINE}`)}>
                 <span style={S(`${LABEL};text-transform:uppercase`)}>{t}</span>
-                <span style={S(`${SANS}font-size:15px;line-height:1.5`)}>{pv.meta[t]}</span>
+                <span style={S(`${SANS}font-size:18px;line-height:1.5`)}>{pv.meta[t]}</span>
               </div>
             ))}
           </div>
@@ -356,7 +358,7 @@ export function DeskSite({ sv, next }: { sv: SiteView; next: SiteView }) {
     ['Year', s.year],
     ...s.meta.map((m) => [m.term, m.detail] as [string, string]),
   ];
-  const kvRow = `display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid ${LINE}`;
+  const kvRow = `display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid ${LINE}`;
   let shots = s.shots.slice(1);
   const blocks: React.ReactNode[] = [];
   if (shots.length % 2 === 1) {
@@ -445,12 +447,12 @@ export function DeskSite({ sv, next }: { sv: SiteView; next: SiteView }) {
           {rows.map(([k, v]) => (
             <div key={k} style={S(kvRow)}>
               <span style={S(`${LABEL};text-transform:uppercase`)}>{k}</span>
-              <span style={S(`${SANS}font-size:15px;line-height:1.5`)}>{v}</span>
+              <span style={S(`${SANS}font-size:18px;line-height:1.5`)}>{v}</span>
             </div>
           ))}
           <div style={S(`${kvRow};border-bottom:1px solid ${LINE}`)}>
             <span style={S(`${LABEL};text-transform:uppercase`)}>Live</span>
-            <a className="u" href={s.href} style={S(`${SANS}font-size:15px;justify-self:start`)}>
+            <a className="u" href={s.href} style={S(`${SANS}font-size:18px;justify-self:start`)}>
               {s.linkLabel} ↗
             </a>
           </div>
@@ -463,7 +465,7 @@ export function DeskSite({ sv, next }: { sv: SiteView; next: SiteView }) {
             <div key={b.term} style={S(`border-top:1px solid ${INK};padding-top:18px`)}>
               <div style={S(`${MONO}font-size:30px;letter-spacing:.04em`)}>{pad2(i + 1)}</div>
               <div style={S(`margin-top:14px;${SANS}font-size:20px;font-weight:500;text-transform:uppercase;line-height:1.15`)}>{b.term}</div>
-              <p style={S(`margin:12px 0 0;${SANS}font-size:16px;line-height:1.55`)}>{b.detail}</p>
+              <p style={S(`margin:12px 0 0;${SANS}font-size:19px;line-height:1.55`)}>{b.detail}</p>
             </div>
           ))}
         </div>
