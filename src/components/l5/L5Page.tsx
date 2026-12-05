@@ -25,8 +25,8 @@ export default function L5Page({ desk, mob, crumb }: { desk: ReactNode; mob: Rea
         >
           View
         </div>
+        <DeskHeader crumb={crumb} />
         <div className="dk-in">
-          <DeskHeader crumb={crumb} />
           <main id="main-d" className="page">
             {desk}
           </main>

@@ -36,10 +36,7 @@ export function DeskHeader({ crumb }: { crumb?: string }) {
   return (
     <header
       data-hdr="1"
-      className="hdr"
-      style={S(
-        `position:sticky;top:0;z-index:40;height:64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 56px;background:rgba(250,250,248,0.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);${LABEL}`,
-      )}
+      className="hdr dhdr"
     >
       <Link href="/#top" className="lnk" style={S('justify-self:start')}>
         Emily Filsoof
@@ -47,7 +44,7 @@ export function DeskHeader({ crumb }: { crumb?: string }) {
       <div style={S(`color:${MUTE}`)}>
         {crumb ? <span>{crumb}</span> : <span data-crumb="1">Index</span>}
       </div>
-      <nav aria-label="Main" style={S('justify-self:end;display:flex;gap:26px')}>
+      <nav aria-label="Main" className="dhdr-nav">
         {menu.map(([h, t]) => (
           <Link key={h} href={h} className="lnk">
             {t}
@@ -223,15 +220,16 @@ function About() {
 
 function Projects() {
   const pvs = projectViews();
+  // Fanned like a hand of cards, 01 to 04 from left to right, so all four show.
   const pose = [
-    [0, 0, -5, 4],
-    [0, 0, 3.5, 3],
-    [0, 0, -2, 2],
-    [0, 0, 1.5, 1],
+    [-96, 16, -6, 4],
+    [-32, 2, -2, 3],
+    [32, 2, 2, 2],
+    [96, 16, 6, 1],
   ];
   return (
-    <section id="projects" data-sec="Projects" className="ppile" style={S('position:relative;height:1180px;scroll-margin-top:64px')}>
-      <h2 style={S(`position:absolute;left:0;right:0;top:110px;margin:0;text-align:center;${BIG(200)}`)}>PROJECTS</h2>
+    <section id="projects" data-sec="Projects" className="ppile" style={S('position:relative;height:1080px;scroll-margin-top:64px')}>
+      <h2 style={S(`position:absolute;left:0;right:0;top:60px;margin:0;text-align:center;${BIG(200)}`)}>PROJECTS</h2>
       {pvs.map((pv, i) => {
         const [x, y, r, z] = pose[i];
         return (
@@ -243,7 +241,7 @@ function Projects() {
             data-view="View"
             className={`pcard pc${i}`}
             style={S(
-              `position:absolute;left:50%;top:270px;width:300px;height:390px;margin-left:-150px;--x:${x}px;--y:${y}px;--r:${r}deg;--z:${z}`,
+              `position:absolute;left:50%;top:220px;width:300px;height:390px;margin-left:-150px;--x:${x}px;--y:${y}px;--r:${r}deg;--z:${z}`,
             )}
           >
             <div style={S('transform:scale(0.5);transform-origin:0 0')}>
@@ -252,7 +250,7 @@ function Projects() {
           </Link>
         );
       })}
-      <div style={S('position:absolute;left:150px;right:150px;top:780px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px')}>
+      <div style={S('position:absolute;left:150px;right:150px;top:730px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px')}>
         {pvs.map((pv, i) => (
           <div key={pv.p.slug} className={`pcol pk${i}`}>
             <Link href={`/work/${pv.p.slug}`} className="toc-item">
@@ -286,11 +284,11 @@ function Websites() {
   const svs = siteViews();
   const dot = <span style={S('width:7px;height:7px;border-radius:50%;background:#D2CFC9')} />;
   return (
-    <section id="websites" data-sec="Websites" className="wsec" style={S('position:relative;height:1180px;scroll-margin-top:64px')}>
-      <h2 style={S(`position:absolute;left:0;right:0;top:110px;margin:0;text-align:center;${BIG(200)}`)}>WEBSITES</h2>
+    <section id="websites" data-sec="Websites" className="wsec" style={S('position:relative;height:1080px;scroll-margin-top:64px')}>
+      <h2 style={S(`position:absolute;left:0;right:0;top:60px;margin:0;text-align:center;${BIG(200)}`)}>WEBSITES</h2>
       <div
         aria-hidden="true"
-        style={S(`position:absolute;left:50%;top:250px;width:${SW + 160}px;margin-left:-${(SW + 160) / 2}px;height:${SH + 20}px`)}
+        style={S(`position:absolute;left:50%;top:200px;width:${SW + 160}px;margin-left:-${(SW + 160) / 2}px;height:${SH + 20}px`)}
       >
         <div
           style={S(
@@ -365,7 +363,7 @@ function Websites() {
           )}
         />
       </div>
-      <div style={S('position:absolute;left:150px;right:150px;top:780px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px')}>
+      <div style={S('position:absolute;left:150px;right:150px;top:730px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px')}>
         {svs.map((sv, i) => (
           <div key={sv.s.id} className={`wcol wk${i}`}>
             <Link href={`/client/${sv.s.id}`} className="toc-item">
@@ -475,6 +473,7 @@ function SayHi() {
       data-sec="Say hi"
       data-dark="1"
       data-kopen="380"
+      className="bleed"
       style={S(`position:relative;height:960px;scroll-margin-top:64px;background:#0A0A0A;color:${CREAM}`)}
     >
       <h2 aria-label="Say hi" style={S(`position:absolute;left:0;right:0;top:${CY - 125}px;margin:0;display:flex;justify-content:center;${BIG(190)}`)}>

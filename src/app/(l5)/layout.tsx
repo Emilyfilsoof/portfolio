@@ -20,8 +20,12 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#FAFAF8' };
 
-/** Sets the scale of the two fixed canvases before the first paint, and on resize. */
-const zoomScript = `(function(){var d=document.documentElement;function s(){var w=d.clientWidth||window.innerWidth;d.style.setProperty('--dz',String(Math.min(w/1440,1.6)));d.style.setProperty('--mz',String(Math.min(w,585)/390));}s();window.addEventListener('resize',s);})();`;
+/**
+ * Sets the scale of the two fixed canvases before the first paint, and on resize.
+ * The desktop canvas fills 80% of the window, so there is air on both sides;
+ * the header and the black Say hi still run edge to edge.
+ */
+const zoomScript = `(function(){var d=document.documentElement;function s(){var w=d.clientWidth||window.innerWidth;d.style.setProperty('--dz',String(Math.min(w*0.8/1440,1.6)));d.style.setProperty('--mz',String(Math.min(w,585)/390));}s();window.addEventListener('resize',s);})();`;
 
 export default function L5Layout({ children }: { children: ReactNode }) {
   return (

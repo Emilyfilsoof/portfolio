@@ -25,9 +25,9 @@ export default function DeskRuntime() {
     type Word = { sec: HTMLElement; l: HTMLElement; r: HTMLElement; img: HTMLElement | null; gap: number; off: number };
     let words: Word[] = [];
     let secs: HTMLElement[] = [];
-    const crumb = root.querySelector<HTMLElement>('[data-crumb]');
-    const bar = root.querySelector<HTMLElement>('[data-bar]');
-    const hdr = root.querySelector<HTMLElement>('[data-hdr]');
+    const crumb = document.querySelector<HTMLElement>('[data-crumb]');
+    const bar = document.querySelector<HTMLElement>('[data-bar]');
+    const hdr = document.querySelector<HTMLElement>('[data-hdr]');
 
     const bind = () => {
       words = [...root.querySelectorAll<HTMLElement>('[data-kopen]')].map((sec) => {
@@ -67,7 +67,7 @@ export default function DeskRuntime() {
         const name = cur.getAttribute('data-sec');
         if (hdr) {
           const hb = hdr.getBoundingClientRect().bottom;
-          const dk = cur.hasAttribute('data-dark') && cur.getBoundingClientRect().top < hb;
+          const dk = cur.hasAttribute("data-dark") && cur.getBoundingClientRect().top <= hb + 1;
           if (dk !== dark) {
             dark = dk;
             hdr.classList.toggle('hdr-dark', dk);
