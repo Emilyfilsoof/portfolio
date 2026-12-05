@@ -37,7 +37,8 @@ export function startClocks(root: Element, every: number) {
 /** Small mono labels resolve from random characters, as on the earlier site. */
 export function attachScramble(root: HTMLElement, mobile: boolean) {
   if (reduced()) return () => {};
-  const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·';
+  const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  const ALNUM = /[A-Za-z0-9ÆØÅæøåÄÖÜäöü]/;
   const orig = new WeakMap<Element, string>();
   const running = new Map<Element, number>();
   let raf = 0;
@@ -61,7 +62,9 @@ export function attachScramble(root: HTMLElement, mobile: boolean) {
       }
       const keep = Math.floor((f / 14) * text.length);
       let out = text.slice(0, keep);
-      for (let i = keep; i < text.length; i++) out += text[i] === ' ' ? ' ' : CH[Math.floor(Math.random() * CH.length)];
+      // Only letters and digits flicker. Spaces, punctuation and arrows stay put, so the
+      // label keeps its width (arrows are drawn from a fallback font of another width).
+      for (let i = keep; i < text.length; i++) out += ALNUM.test(text[i]) ? CH[Math.floor(Math.random() * CH.length)] : text[i];
       el.firstChild!.nodeValue = out;
     });
     if (running.size) raf = requestAnimationFrame(tick);
