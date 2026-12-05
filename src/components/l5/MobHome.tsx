@@ -409,11 +409,9 @@ function Cv() {
 function SayHi() {
   return (
     <section id="m-sayhi" data-dark="1" style={S(`position:relative;background:#0A0A0A;color:${CREAM};padding:70px 0 40px;overflow:hidden;scroll-margin-top:52px`)}>
-      <h2 aria-label="Say hi" style={S(`margin:0;padding:0 20px;display:flex;justify-content:space-between;${BIG(104)}`)}>
-        <span aria-hidden="true">SAY</span>
-        <span aria-hidden="true">HI</span>
-      </h2>
-      <div style={S('margin-top:26px')}>
+      {/* The big SAY HI is a desktop thing; on the phone the envelope says it. Kept for screen readers. */}
+      <h2 style={S('position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0')}>Say hi</h2>
+      <div>
         <div style={S('position:relative;width:260px;margin:0 auto')}>
           <Img name="env-dark" alt="" style={S('display:block;width:260px;height:auto')} />
           <div style={S('position:absolute;left:16px;width:228px;top:117px;text-align:center;color:#2B2622')}>
