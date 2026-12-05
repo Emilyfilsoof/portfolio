@@ -187,6 +187,7 @@ export default function MobRuntime() {
     // ---- websites: a phone you scroll with your thumb; swipe for the next site, tap to open ----
     const rafs: number[] = [];
     root.querySelectorAll<HTMLElement>('.mphone').forEach((ph, pi) => {
+      if (ph.closest('.mstack')) return; // the home page stack has its own handler below
       const sec = ph.closest('.msec');
       const scr = [...ph.querySelectorAll<HTMLElement>('.mscr')];
       const n = scr.length;
@@ -382,6 +383,219 @@ export default function MobRuntime() {
           { threshold: 0.2 },
         );
         io.observe(ph);
+        ios.push(io);
+      } else {
+        seen = true;
+        start();
+      }
+    });
+
+    // ---- websites on the home page: a stack of phones, one site each ----
+    // Drag the front phone up and down to scroll it (it also scrolls itself),
+    // throw it sideways for the next site, tap the screen to open the site.
+    root.querySelectorAll<HTMLElement>('.mstack').forEach((stack) => {
+      const sec = stack.closest('.msec');
+      const phones = [...stack.querySelectorAll<HTMLElement>('.mphone')];
+      const n = phones.length;
+      const title = sec?.querySelector('[data-stitle]');
+      const POSE = [
+        [0, 0, 0],
+        [10, 12, 5],
+        [-10, 18, -4],
+        [4, 24, 2],
+      ];
+      const st = phones.map((ph) => {
+        const scr = ph.querySelector<HTMLElement>('.mscr')!;
+        const img = ph.querySelector<HTMLElement>('.mtall')!;
+        return { ph, scr, img, y: 0, min: +(img.getAttribute('data-d') ?? 0) };
+      });
+      let cur = 0;
+      let busy = false;
+      const T = noMotion ? 'none' : 'transform .5s cubic-bezier(.2,.8,.2,1), opacity .3s ease';
+      const put = (k: number) => {
+        st[k].img.style.transform = `translate3d(0,${st[k].y.toFixed(1)}px,0)`;
+      };
+      const layout = (skip = -1) => {
+        st.forEach((s, i) => {
+          const pos = (i - cur + n) % n;
+          const p = POSE[pos];
+          if (i !== skip) {
+            s.ph.style.transition = T;
+            s.ph.style.transform = `translate(${p[0]}px,${p[1]}px) rotate(${p[2]}deg)`;
+          }
+          s.ph.style.zIndex = String(10 - pos);
+          s.ph.style.pointerEvents = pos === 0 ? 'auto' : 'none';
+          s.scr.tabIndex = pos === 0 ? 0 : -1;
+          s.ph.setAttribute('aria-hidden', String(pos !== 0));
+        });
+        if (sec) {
+          const c = sec.querySelector('[data-count]');
+          if (c) c.textContent = String(cur + 1).padStart(2, '0') + ' / 04';
+        }
+        if (title) title.textContent = st[cur].scr.getAttribute('data-title') ?? '';
+      };
+      layout();
+      st.forEach((s) => blockClickAfterDrag(s.scr, () => moved || busy));
+
+      // the front phone scrolls itself while the section is on screen
+      let seen = false;
+      let raf = 0;
+      let prev = 0;
+      let vy = 0;
+      let idleUntil = 0;
+      let dirn = -1;
+      let hold = 600;
+      let dragging = false;
+      let axis = '';
+      let moved = false;
+      let sx = 0;
+      let sy = 0;
+      let py = 0;
+      let lastT = 0;
+      let pid = -1;
+      const loop = (t: number) => {
+        raf = 0;
+        const dt = Math.min(50, t - (prev || t));
+        prev = t;
+        const s = st[cur];
+        if (!(dragging && axis === 'y') && !busy) {
+          if (Math.abs(vy) > 0.02) {
+            s.y += vy * dt;
+            vy *= 0.94;
+          } else if (!noMotion && t > idleUntil) {
+            if (hold > 0) hold -= dt;
+            else {
+              s.y += dirn * 0.045 * dt;
+              if (s.y <= s.min) {
+                s.y = s.min;
+                dirn = 1;
+                hold = 1400;
+              }
+              if (s.y >= 0) {
+                s.y = 0;
+                dirn = -1;
+                hold = 1400;
+              }
+            }
+          }
+          s.y = Math.max(s.min, Math.min(0, s.y));
+          put(cur);
+        }
+        if (seen) raf = requestAnimationFrame(loop);
+      };
+      const start = () => {
+        if (!raf && seen) {
+          prev = 0;
+          raf = requestAnimationFrame(loop);
+        }
+      };
+      off.push(() => cancelAnimationFrame(raf));
+
+      st.forEach((s) => {
+        const ph = s.ph;
+        on(ph, 'pointerdown', (ev: PointerEvent) => {
+          if (busy) return;
+          dragging = true;
+          axis = '';
+          moved = false;
+          sx = ev.clientX;
+          sy = ev.clientY;
+          py = ev.clientY;
+          vy = 0;
+          lastT = performance.now();
+          pid = ev.pointerId;
+        });
+        on(ph, 'pointermove', (ev: PointerEvent) => {
+          if (!dragging) return;
+          const z = zoomOf();
+          const mx = (ev.clientX - sx) / z;
+          const my = (ev.clientY - sy) / z;
+          if (!axis && (Math.abs(mx) > 6 || Math.abs(my) > 6)) {
+            axis = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+            moved = true;
+            try {
+              ph.setPointerCapture(pid);
+            } catch {
+              /* ignore */
+            }
+          }
+          if (axis === 'x') {
+            ph.style.transition = 'none';
+            ph.style.transform = `translate(${mx.toFixed(1)}px,${(Math.abs(mx) * 0.05).toFixed(1)}px) rotate(${(mx * 0.05).toFixed(2)}deg)`;
+            return;
+          }
+          if (axis !== 'y') return;
+          const d = (ev.clientY - py) / z;
+          py = ev.clientY;
+          const now = performance.now();
+          vy = d / Math.max(1, now - lastT);
+          lastT = now;
+          s.y = Math.max(s.min, Math.min(0, s.y + d));
+          put(cur);
+        });
+        const up = (ev: PointerEvent) => {
+          if (!dragging) return;
+          dragging = false;
+          idleUntil = performance.now() + 2500;
+          if (axis === 'x') {
+            const mx = (ev.clientX - sx) / zoomOf();
+            if (Math.abs(mx) > 60) {
+              // Throw the front phone off; the next one is already showing its site and moves up.
+              busy = true;
+              const dir = mx < 0 ? -1 : 1;
+              const flown = cur;
+              ph.style.transition = noMotion ? 'none' : 'transform .34s cubic-bezier(.3,.6,.4,1), opacity .34s ease';
+              ph.style.transform = `translate(${dir * 440}px,36px) rotate(${dir * 20}deg)`;
+              ph.style.opacity = '0';
+              cur = (cur + 1) % n;
+              st[cur].y = 0;
+              put(cur);
+              vy = 0;
+              dirn = -1;
+              hold = 900;
+              layout(flown);
+              window.setTimeout(
+                () => {
+                  const back = POSE[n - 1];
+                  ph.style.transition = 'none';
+                  ph.style.transform = `translate(${back[0]}px,${back[1]}px) rotate(${back[2]}deg)`;
+                  requestAnimationFrame(() =>
+                    requestAnimationFrame(() => {
+                      ph.style.transition = noMotion ? 'none' : 'opacity .35s ease';
+                      ph.style.opacity = '1';
+                      busy = false;
+                    }),
+                  );
+                },
+                noMotion ? 0 : 340,
+              );
+            } else layout();
+          }
+          start();
+        };
+        on(ph, 'pointerup', up);
+        on(ph, 'pointercancel', up);
+      });
+
+      nudgeOnce(
+        () => st[cur].ph,
+        (base) => [
+          { transform: base },
+          { transform: 'translate(-30px,2px) rotate(-4deg)' },
+          { transform: 'translate(8px,0) rotate(.5deg)' },
+          { transform: base },
+        ],
+      );
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (es) =>
+            es.forEach((en) => {
+              seen = en.isIntersecting;
+              if (seen) start();
+            }),
+          { threshold: 0.2 },
+        );
+        io.observe(stack);
         ios.push(io);
       } else {
         seen = true;
