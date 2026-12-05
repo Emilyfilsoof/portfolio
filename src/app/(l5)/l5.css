@@ -1,0 +1,503 @@
+/* L5 design. Fonts are self-hosted from /public/fonts (SIL Open Font License). */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url('/fonts/archivo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url('/fonts/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Courier Prime';
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/courier-prime-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Courier Prime';
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/courier-prime-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Courier Prime';
+  font-display: swap;
+  font-weight: 700;
+  src: url('/fonts/courier-prime-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Courier Prime';
+  font-display: swap;
+  font-weight: 700;
+  src: url('/fonts/courier-prime-latin-ext-700-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  src: url('/fonts/instrument-serif-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-display: swap;
+  font-style: italic;
+  font-weight: 400;
+  src: url('/fonts/instrument-serif-latin-400-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root {
+  --ink: #141414;
+  --bg: #fafaf8;
+  --mute: #6b6760;
+  --line: rgba(20, 20, 20, 0.14);
+  --cream: #ede8de;
+  --dz: 1;
+  --mz: 1;
+}
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Archivo', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  opacity: 0.6;
+}
+img {
+  max-width: none;
+}
+
+/* Two trees: the desktop design is drawn at 1440 and scaled to the window;
+   the phone design is drawn at 390. Only one is shown. */
+.dk {
+  display: block;
+}
+.mb {
+  display: none;
+}
+.dk-in {
+  position: relative;
+  width: 1440px;
+  margin: 0 auto;
+  zoom: var(--dz);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Archivo', sans-serif;
+}
+.mb-in {
+  position: relative;
+  width: 390px;
+  margin: 0 auto;
+  zoom: var(--mz);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Archivo', sans-serif;
+}
+@media (max-width: 1023.98px) {
+  .dk {
+    display: none;
+  }
+  .mb {
+    display: block;
+  }
+}
+
+.skip {
+  position: absolute;
+  left: 8px;
+  top: -60px;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 8px 12px;
+  font: 700 12px/1 'Courier Prime', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.skip:focus {
+  top: 8px;
+}
+
+/* Type */
+.mono {
+  font-family: 'Courier Prime', monospace;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.label {
+  font-family: 'Courier Prime', monospace;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.big {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.state {
+  font-family: 'Archivo', sans-serif;
+  font-size: 22px;
+  line-height: 1.25;
+  text-transform: uppercase;
+  text-align: center;
+}
+.body {
+  font-family: 'Archivo', sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.cap {
+  font-family: 'Courier Prime', monospace;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+  line-height: 1.5;
+}
+
+/* Controls */
+.lnk {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.lnk:hover {
+  opacity: 0.55;
+}
+.u {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+  font-family: 'Courier Prime', monospace;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.btn:hover {
+  background: var(--bg);
+  color: var(--ink);
+  opacity: 1;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 5px;
+}
+[data-dark] button:focus-visible,
+[data-dark] a:focus-visible {
+  outline-color: var(--cream);
+}
+.paper {
+  background: #f2eee6 url('/images/l5/paper.webp') repeat;
+  background-size: 512px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+}
+.paper::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  background: linear-gradient(rgba(70, 52, 30, 0.08), rgba(255, 255, 255, 0.55));
+  pointer-events: none;
+}
+
+/* Header */
+.hdr {
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.hdr.hdr-dark {
+  background: rgba(10, 10, 10, 0.92) !important;
+  color: var(--cream);
+}
+.hdr.hdr-dark [data-bar] {
+  background: var(--cream) !important;
+}
+.hdr.hdr-dark a:focus-visible {
+  outline-color: var(--cream);
+}
+
+/* Home: lists under the pile and the laptop */
+.toc-item {
+  position: relative;
+  display: block;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: opacity 0.35s ease;
+}
+.toc-item:hover {
+  opacity: 1;
+}
+.toc-open {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.toc-item:hover .toc-open,
+.toc-item:focus-visible .toc-open {
+  opacity: 1;
+  transform: none;
+}
+.next {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: letter-spacing 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.next:hover {
+  letter-spacing: 0.01em;
+  opacity: 1;
+}
+.page {
+  display: block;
+  animation: pin 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes pin {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Projects pile: hovering a column lifts its sheet */
+.pcard {
+  z-index: var(--z);
+  cursor: pointer;
+  transform: translate(var(--x), var(--y)) rotate(var(--r));
+  transform-origin: 50% 60%;
+  box-shadow: 0 1px 2px rgba(28, 26, 24, 0.1);
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.pcard:hover {
+  opacity: 1;
+}
+.pcol,
+.wcol {
+  transition: opacity 0.4s ease;
+}
+.ppile:has(.pcol:hover) .pcol:not(:hover),
+.ppile:has(.pcol:focus-within) .pcol:not(:focus-within),
+.wsec:has(.wcol:hover) .wcol:not(:hover),
+.wsec:has(.wcol:focus-within) .wcol:not(:focus-within) {
+  opacity: 0.35;
+}
+.ppile:has(.pk0:hover) .pc0,
+.ppile:has(.pk0:focus-within) .pc0,
+.ppile:has(.pk1:hover) .pc1,
+.ppile:has(.pk1:focus-within) .pc1,
+.ppile:has(.pk2:hover) .pc2,
+.ppile:has(.pk2:focus-within) .pc2,
+.ppile:has(.pk3:hover) .pc3,
+.ppile:has(.pk3:focus-within) .pc3 {
+  z-index: 10;
+  transform: translate(0, -40px) rotate(0deg) scale(1.3);
+  box-shadow: 0 22px 50px rgba(28, 26, 24, 0.18);
+}
+
+/* Websites: hovering a column plays that site on the laptop */
+.scr {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.sby {
+  opacity: 1;
+  transition: opacity 0.45s ease;
+}
+.wsec:has(.wcol:hover) .sby,
+.wsec:has(.wcol:focus-within) .sby {
+  opacity: 0;
+}
+.tall {
+  transform: translateY(0);
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.wsec:has(.wk0:hover) .sc0,
+.wsec:has(.wk0:focus-within) .sc0,
+.wsec:has(.wk1:hover) .sc1,
+.wsec:has(.wk1:focus-within) .sc1,
+.wsec:has(.wk2:hover) .sc2,
+.wsec:has(.wk2:focus-within) .sc2,
+.wsec:has(.wk3:hover) .sc3,
+.wsec:has(.wk3:focus-within) .sc3 {
+  opacity: 1;
+}
+.wsec:has(.wk0:hover) .sc0 .tall,
+.wsec:has(.wk1:hover) .sc1 .tall,
+.wsec:has(.wk2:hover) .sc2 .tall,
+.wsec:has(.wk3:hover) .sc3 .tall {
+  transform: translateY(calc(-100% + 369px));
+  transition: transform 9s cubic-bezier(0.45, 0, 0.4, 1) 0.4s;
+}
+.smac .tall {
+  transform: translateY(0);
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.smac:hover .tall {
+  transform: translateY(calc(-100% + 509px));
+  transition: transform 12s cubic-bezier(0.45, 0, 0.4, 1) 0.3s;
+}
+
+/* Phone tree */
+.mtab {
+  opacity: 0.35;
+  transition: opacity 0.3s ease;
+}
+.mtab.on {
+  opacity: 1;
+}
+.mtab:focus-visible,
+.mlogo:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 4px;
+}
+.mtrack {
+  scrollbar-width: none;
+}
+.mscr {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.mscr.on {
+  opacity: 1;
+}
+.mlogo {
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+.mlogo.on {
+  opacity: 1;
+}
+.mphone:active {
+  cursor: grabbing;
+}
+.mnav {
+  height: 0;
+  visibility: hidden;
+  transition: height 0.35s ease, visibility 0s 0.35s;
+}
+.mnav.open {
+  height: 250px;
+  visibility: visible;
+  transition: height 0.35s ease;
+}
+.pen.anim {
+  height: 2200px;
+}
+.pen.anim .pen-stick {
+  position: sticky;
+  top: 52px;
+  height: calc((100svh / var(--mz)) - 52px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.pen.anim .pen-steps {
+  position: relative;
+  height: 120px;
+  margin-top: 34px;
+}
+.pen.anim .pen-step {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  border: 0 !important;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.pen.anim .pen-step.on {
+  opacity: 1;
+  transform: none;
+}
+.pen.anim .pen-step span:last-child {
+  font-size: 26px !important;
+  line-height: 1.15 !important;
+}
+.pen.anim .pen-num {
+  opacity: 0.25;
+  transition: opacity 0.3s ease;
+}
+.pen.anim .pen-num.on {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    animation: none;
+  }
+  .dk-in *,
+  .mb-in * {
+    transition: none !important;
+  }
+  .smac .tall,
+  .wsec .tall {
+    transform: none !important;
+  }
+}
