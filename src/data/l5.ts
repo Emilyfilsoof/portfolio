@@ -15,11 +15,7 @@ export const l5 = {
 
   hero: {
     name: 'EMILY ROSE FILSOOF',
-    /** The big word split around the portrait (was FILS / OOF until December 2026). */
-    split: ['PORT', 'FOLIO'] as [string, string],
-    /** Sizes that fit PORT and FOLIO on each canvas (desktop 1440, phone 390). */
-    splitSize: { desk: 180, mob: 120 },
-    kicker: 'COPENHAGEN',
+    kicker: 'PORTFOLIO',
     role: 'DIGITAL DESIGNER',
     welcomeAlt: 'Welcome to my portfolio',
     portraitAlt: 'Portrait of Emily Rose Shereen Filsoof',

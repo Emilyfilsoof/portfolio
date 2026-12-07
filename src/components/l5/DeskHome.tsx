@@ -117,15 +117,12 @@ function Hero() {
   const h = l5.hero;
   return (
     <section id="top" data-sec="Index" style={S('position:relative;height:900px;overflow:hidden')}>
-      <h1
-        aria-label="Emily Rose Filsoof, portfolio"
-        style={S(`position:absolute;left:0;right:0;top:${CY - 164 + Math.round((200 - h.splitSize.desk) / 2)}px;margin:0;${BIG(h.splitSize.desk)}`)}
-      >
+      <h1 aria-label="Emily Rose Shereen Filsoof" style={S(`position:absolute;left:0;right:0;top:${CY - 164}px;margin:0;${BIG(200)}`)}>
         <span aria-hidden="true" style={S('position:absolute;right:calc(50% + 149px);top:0;white-space:pre')}>
-          {h.split[0]}
+          FILS
         </span>
         <span aria-hidden="true" style={S('position:absolute;left:calc(50% + 149px);top:0;white-space:pre')}>
-          {h.split[1]}
+          OOF
         </span>
         <span aria-hidden="true" style={S('visibility:hidden')}>
           F

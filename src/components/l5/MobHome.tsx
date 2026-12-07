@@ -63,12 +63,12 @@ function Hero() {
   const h = l5.hero;
   return (
     <section id="m-top" style={S('position:relative;height:800px;overflow:hidden')}>
-      <h1 aria-label="Emily Rose Filsoof, portfolio" style={S('margin:0')}>
-        <span aria-hidden="true" style={S(`position:absolute;left:16px;top:${112 + (136 - h.splitSize.mob)}px;z-index:1;${BIG(h.splitSize.mob)}`)}>
-          {h.split[0]}
+      <h1 aria-label="Emily Rose Shereen Filsoof" style={S('margin:0')}>
+        <span aria-hidden="true" style={S(`position:absolute;left:16px;top:112px;z-index:1;${BIG(136)}`)}>
+          FILS
         </span>
-        <span aria-hidden="true" style={S(`position:absolute;right:16px;top:468px;z-index:1;${BIG(h.splitSize.mob)}`)}>
-          {h.split[1]}
+        <span aria-hidden="true" style={S(`position:absolute;right:16px;top:468px;z-index:1;${BIG(136)}`)}>
+          OOF
         </span>
       </h1>
       <div style={S('position:absolute;left:50%;top:206px;z-index:2;width:232px;height:300px;margin-left:-116px')}>
