@@ -191,7 +191,7 @@ function About() {
       />
       <div style={S('position:absolute;left:310px;width:820px;top:530px')}>
         <p style={S(`margin:0;text-align:center;${SANS}font-size:31px;line-height:1.0;letter-spacing:-0.012em`)}>{a.statement}</p>
-        <div style={S(`margin-top:12px;${SANS}font-size:13px;line-height:1.08;letter-spacing:-0.01em;white-space:nowrap`)}>
+        <div style={S(`margin-top:14px;${SANS}font-size:16.5px;line-height:1.12;letter-spacing:-0.01em;white-space:nowrap`)}>
           {a.smallDesktop.map(([p, t]) => (
             <div key={t} style={{ paddingLeft: p }}>
               {t}
