@@ -48,7 +48,7 @@ export const l5 = {
     selfieAlt: 'Emily taking a mirror selfie in a black coat and cap',
     steps: [
       'I ask a lot of questions.',
-      'I go down unnecessary rabbit holes.',
+      'I go down the rabbit holes others\u00a0skip.',
       'I keep digging until something starts to make sense.',
       'Then I usually want to make something with it.',
     ],
