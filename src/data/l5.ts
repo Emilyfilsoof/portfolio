@@ -72,12 +72,25 @@ export const l5 = {
     skills: [
       'UX & interaction design',
       'User interviews & co-design',
-      'Usability testing',
+      'Usability testing & service design',
       'Information architecture',
-      'Prototyping in Figma',
-      'Visual identity',
+      'Prototyping in Figma & code',
+      'Brand & visual identity',
+      'Data analysis & visualisation',
     ],
-    tools: ['Figma', 'Webflow', 'WordPress', 'Shopify', 'HTML/CSS', 'JavaScript', 'React', 'p5.js', 'Arduino'],
+    // Grouped by kind, one group per line, mirroring the Tools section of the PDF CV.
+    tools: [
+      'Figma, Photoshop, InDesign',
+      'Webflow, WordPress, Drupal',
+      'Shopify, HTML/CSS, JavaScript',
+      'TypeScript, React',
+      'p5.js, Arduino',
+      'Maze, Hotjar',
+      'SQL, Tableau, Power BI',
+      'Jira, Trello',
+      'Microsoft 365 Copilot',
+      'ChatGPT, Claude, Claude Code',
+    ],
   },
 
   sayHi: {

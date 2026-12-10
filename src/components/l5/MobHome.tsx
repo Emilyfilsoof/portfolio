@@ -361,7 +361,7 @@ function Cv() {
           </div>
         ))}
       </div>
-      <div style={S('margin-top:40px;display:grid;grid-template-columns:1fr 1fr;column-gap:20px')}>
+      <div style={S('margin-top:40px;display:grid;grid-template-columns:1fr;row-gap:32px')}>
         <div>
           <div style={S(`${LABEL}font-size:11px`)}>Skills</div>
           <div style={S(`margin-top:10px;${SANS}font-size:14px;line-height:1.7`)}>
