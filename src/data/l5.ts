@@ -58,7 +58,7 @@ export const l5 = {
     note: 'An excerpt · the full CV is a one-page PDF',
     fields: [
       ['Name', 'Emily Rose Shereen Filsoof'],
-      ['Occupation', 'Digital designer'],
+      ['Occupation', 'Digital designer & development consultant'],
       ['Based in', 'Copenhagen'],
       ['Languages', 'Danish, English'],
       ['Education', 'MSc in Digital Design and Interactive Technologies, ITU'],
