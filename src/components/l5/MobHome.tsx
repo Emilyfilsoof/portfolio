@@ -89,15 +89,6 @@ function Hero() {
 
 function About() {
   const a = l5.about;
-  const CWm = 312;
-  const s = CWm / 700;
-  const CHm = Math.round(760 * s);
-  const turns = [
-    [70, 153],
-    [690, 218],
-    [9, 401],
-    [601, 581],
-  ];
   return (
     <section id="m-about" style={S('position:relative;padding:40px 0 70px;scroll-margin-top:52px')}>
       <h2 style={S('margin:0')}>
@@ -110,35 +101,6 @@ function About() {
             {t}
           </div>
         ))}
-      </div>
-      <div className="pen" style={S('position:relative;margin-top:40px')}>
-        <div className="pen-stick">
-          <div style={S(`position:relative;width:${CWm}px;height:${CHm}px;margin:0 auto`)}>
-            <Img name="curve" alt="" className="pen-img" style={S('position:absolute;inset:0;width:100%;height:100%')} />
-            {turns.map(([x, y], i) => (
-              <span
-                key={i}
-                aria-hidden="true"
-                className="pen-num"
-                style={S(`position:absolute;left:${Math.round(x * s) + (i % 2 === 0 ? -30 : 10)}px;top:${Math.round(y * s) - 8}px;${LABEL}font-size:12px`)}
-              >
-                {pad2(i + 1)}
-              </span>
-            ))}
-          </div>
-          <ol className="pen-steps" style={S('list-style:none;margin:28px 24px 0;padding:0')}>
-            {a.steps.map((t, i) => (
-              <li
-                key={t}
-                className="pen-step"
-                style={S(`display:grid;grid-template-columns:40px minmax(0,1fr);padding:12px 0;border-top:1px solid ${LINE}`)}
-              >
-                <span style={S(`${LABEL}font-size:12px;padding-top:3px`)}>{pad2(i + 1)}</span>
-                <span style={S(`${SANS}font-size:19px;line-height:1.25`)}>{t}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
       </div>
     </section>
   );

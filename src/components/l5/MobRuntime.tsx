@@ -18,7 +18,6 @@ export default function MobRuntime() {
       el.addEventListener(type, fn as EventListener, opt);
       off.push(() => el.removeEventListener(type, fn as EventListener, opt));
     };
-    const visible = () => root.getClientRects().length > 0;
 
     const show = (sec: Element, i: number) => {
       sec.querySelectorAll<HTMLElement>('.minfo').forEach((el, k) => {
@@ -603,41 +602,6 @@ export default function MobRuntime() {
       }
     });
 
-    // ---- about: the line draws itself, one step at a time ----
-    const pen = root.querySelector<HTMLElement>('.pen');
-    let praf = 0;
-    if (pen && !noMotion) {
-      pen.classList.add('anim');
-      const img = pen.querySelector<HTMLElement>('.pen-img')!;
-      const steps = [...pen.querySelectorAll<HTMLElement>('.pen-step')];
-      const nums = [...pen.querySelectorAll<HTMLElement>('.pen-num')];
-      const turns = [0.2, 0.29, 0.53, 0.76];
-      const draw = () => {
-        praf = 0;
-        if (!visible()) return;
-        const r = pen.getBoundingClientRect();
-        const vh = window.innerHeight || 844;
-        // Start drawing while the line scrolls into view, not only once it is pinned,
-        // so there is never a long empty screen before the first stroke.
-        const lead = vh * 0.75;
-        const p = Math.max(0, Math.min(1, (lead - r.top) / Math.max(1, r.height - vh + lead)));
-        const rev = Math.min(1, p * 1.12);
-        img.style.clipPath = `inset(0 0 ${((1 - rev) * 100).toFixed(2)}% 0)`;
-        let k = 0;
-        turns.forEach((t, i) => {
-          if (rev >= t) k = i;
-        });
-        steps.forEach((el, i) => el.classList.toggle('on', i === k));
-        nums.forEach((el, i) => el.classList.toggle('on', rev >= turns[i] || i === 0));
-      };
-      const kick = () => {
-        if (!praf) praf = requestAnimationFrame(draw);
-      };
-      on(document, 'scroll', kick, { passive: true, capture: true });
-      on(window, 'resize', kick);
-      draw();
-    }
-
     const stopClock = startClocks(root, 20000);
     const stopScramble = attachScramble(root, true);
     const stopPixels = attachPixels(root);
@@ -645,7 +609,6 @@ export default function MobRuntime() {
       off.forEach((f) => f());
       ios.forEach((o) => o.disconnect());
       rafs.forEach((r) => r && cancelAnimationFrame(r));
-      cancelAnimationFrame(praf);
       stopClock();
       stopScramble();
       stopPixels();

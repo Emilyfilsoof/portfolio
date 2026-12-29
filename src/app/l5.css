@@ -485,47 +485,6 @@ a:focus-visible {
   visibility: visible;
   transition: height 0.35s ease;
 }
-.pen.anim {
-  height: 2200px;
-}
-.pen.anim .pen-stick {
-  position: sticky;
-  top: 52px;
-  height: calc((100svh / var(--mz)) - 52px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.pen.anim .pen-steps {
-  position: relative;
-  height: 120px;
-  margin-top: 34px;
-}
-.pen.anim .pen-step {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  border: 0 !important;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.45s ease, transform 0.45s ease;
-}
-.pen.anim .pen-step.on {
-  opacity: 1;
-  transform: none;
-}
-.pen.anim .pen-step span:last-child {
-  font-size: 26px !important;
-  line-height: 1.15 !important;
-}
-.pen.anim .pen-num {
-  opacity: 0.25;
-  transition: opacity 0.3s ease;
-}
-.pen.anim .pen-num.on {
-  opacity: 1;
-}
 
 /* Portrait on the front page. It opens as 8, 16 and 32 pixels and then sharp:
    three tiny copies of the photo on top of it, taken away one by one. Plain CSS,
