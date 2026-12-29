@@ -388,14 +388,13 @@ function Cv() {
 function SayHi() {
   return (
     <section id="m-sayhi" data-dark="1" style={S(`position:relative;background:#0A0A0A;color:${CREAM};padding:70px 0 40px;overflow:hidden;scroll-margin-top:52px`)}>
-      {/* The big SAY HI is a desktop thing; on the phone the envelope says it. Kept for screen readers. */}
+      {/* The big SAY HI is a desktop thing; on the phone the envelope is enough. Kept for screen readers. */}
       <h2 style={S('position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0')}>Say hi</h2>
       <div>
         <div style={S('position:relative;width:260px;margin:0 auto')}>
           <Img name="env-dark" alt="" style={S('display:block;width:260px;height:auto')} />
-          <div style={S('position:absolute;left:16px;width:228px;top:117px;text-align:center;color:#2B2622')}>
-            <Img name="say-hi" alt="Say hi" style={S('display:block;width:130px;height:auto;margin:0 auto 2px')} />
-            <div style={S("font-family:'Instrument Serif',serif;font-size:15px;margin-top:4px")}>
+          <div style={S('position:absolute;left:16px;width:228px;top:146px;text-align:center;color:#2B2622')}>
+            <div style={S("font-family:'Instrument Serif',serif;font-size:15px")}>
               <a href="mailto:emilysfilsoof@icloud.com">emilysfilsoof@icloud.com</a>
             </div>
             <div style={S(`${MONO}font-size:8.5px;letter-spacing:0.1em;margin-top:6px;line-height:1.8`)}>

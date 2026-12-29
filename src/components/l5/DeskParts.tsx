@@ -2,14 +2,13 @@ import Link from 'next/link';
 import { l5 } from '@/data/l5';
 import { BIG, Img, LABEL, LINE, MONO, S } from './kit';
 
-/** The open envelope in Say hi: handwriting, the email (click to copy), phone and LinkedIn. */
+/** The open envelope in Say hi: the email (click to copy), phone and LinkedIn. */
 export function EmailCard() {
   return (
     <div style={S('position:relative;width:300px')}>
       <Img name="env-dark" alt="" style={S('display:block;width:300px;height:auto')} />
-      <div style={S('position:absolute;left:19px;width:262px;top:135px;text-align:center;color:#2B2622')}>
-        <Img name="say-hi" alt="Say hi" style={S('display:block;width:150px;height:auto;margin:0 auto 2px')} />
-        <div style={S("font-family:'Instrument Serif',serif;font-size:16px;margin-top:6px")}>
+      <div style={S('position:absolute;left:19px;width:262px;top:168px;text-align:center;color:#2B2622')}>
+        <div style={S("font-family:'Instrument Serif',serif;font-size:16px")}>
           <button type="button" className="lnk" data-copy="1" aria-label="Copy email address">
             emilysfilsoof@icloud.com
           </button>
