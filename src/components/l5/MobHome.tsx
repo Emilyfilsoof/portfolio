@@ -333,7 +333,8 @@ function Cv() {
         <br />
         VITAE
       </h2>
-      <div style={S(`margin-top:16px;text-align:center;${LABEL}font-size:11px`)}>{c.note}</div>
+      <div style={S(`margin-top:16px;text-align:center;${LABEL}font-size:11px`)}>{c.sub}</div>
+      <div style={S(`margin-top:6px;text-align:center;${LABEL}font-size:11px`)}>{c.note}</div>
       <div style={S('margin-top:44px;display:grid;grid-template-columns:1fr 1fr;column-gap:20px')}>
         {c.fields.map(([l, v]) => (
           <F key={v} label={l}>

@@ -401,7 +401,8 @@ function CvExcerpt() {
   return (
     <section id="cvx" data-sec="CV" style={S('position:relative;scroll-margin-top:64px;padding:110px 150px 150px')}>
       <h2 style={S(`margin:0;text-align:center;${BIG(119)}`)}>CURRICULUM VITAE</h2>
-      <div style={S(`margin-top:20px;text-align:center;${LABEL}`)}>{c.note}</div>
+      <div style={S(`margin-top:20px;text-align:center;${LABEL}`)}>{c.sub}</div>
+      <div style={S(`margin-top:8px;text-align:center;${LABEL}`)}>{c.note}</div>
       <div style={S(`margin-top:90px;${grid}`)}>
         {c.fields.slice(0, 4).map(([l, v]) => (
           <Field key={l} label={l}>
