@@ -149,12 +149,7 @@ function Hero() {
       >
         <div style={S('text-align:justify;text-align-last:justify')}>{h.name}</div>
         <div>{h.kicker}</div>
-        <div style={S('text-align:justify;text-align-last:justify')}>
-          <span data-clock="time" style={S('font-variant-numeric:tabular-nums')}>
-            00:00
-          </span>{' '}
-          / <span data-clock="year">2026</span>
-        </div>
+        <div style={S('text-align:justify;text-align-last:justify')}>{h.years}</div>
       </div>
       <div style={S(`position:absolute;left:0;right:0;top:810px;text-align:center;${SANS}font-weight:600;font-size:19px;letter-spacing:0.08em`)}>
         {h.role}

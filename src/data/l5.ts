@@ -10,12 +10,13 @@ export const l5 = {
   title: 'Emily Rose Filsoof · Digital designer',
   description:
     'Emily Rose Shereen Filsoof, digital designer in Copenhagen. Research, interaction design and websites, from the first question to the built thing.',
-  cvPdf: '/cv/EmilyFilsoof_CV_2026_EN.pdf',
+  cvPdf: '/cv/EmilyFilsoof_CV_2027_EN.pdf',
   phone: '+45 23 83 74 88',
 
   hero: {
     name: 'EMILY ROSE FILSOOF',
     kicker: 'PORTFOLIO',
+    years: '2021 / 2027',
     role: 'DIGITAL DESIGNER',
     welcomeAlt: 'Welcome to my portfolio',
     portraitAlt: 'Portrait of Emily Rose Shereen Filsoof',

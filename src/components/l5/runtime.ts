@@ -19,14 +19,8 @@ const fmt = (opts: Intl.DateTimeFormatOptions) => {
 export function startClocks(root: Element, every: number) {
   const tick = () => {
     const hm = fmt({ hour: '2-digit', minute: '2-digit' });
-    const yr = fmt({ year: 'numeric' });
     root.querySelectorAll('[data-clock]').forEach((c) => {
-      const k = c.getAttribute('data-clock');
-      if (k === 'time') {
-        if (hm) c.textContent = hm;
-      } else if (k === 'year') {
-        if (yr) c.textContent = yr;
-      } else c.textContent = hm ? 'Copenhagen ' + hm : 'Copenhagen';
+      c.textContent = hm ? 'Copenhagen ' + hm : 'Copenhagen';
     });
   };
   tick();
