@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { attachCopy, attachScramble, reduced, startClocks } from './runtime';
+import { attachCopy, attachPixels, attachScramble, reduced, startClocks } from './runtime';
 
 /**
  * Desktop behaviour: SAY HI opens as you scroll to it, the header line shows
@@ -110,6 +110,7 @@ export default function DeskRuntime() {
     const stopClock = startClocks(root, 15000);
     const stopScramble = attachScramble(root, false);
     const stopCopy = attachCopy(root);
+    const stopPixels = attachPixels(root);
     return () => {
       cancelAnimationFrame(raf);
       document.removeEventListener('scroll', kick, { capture: true });
@@ -119,6 +120,7 @@ export default function DeskRuntime() {
       stopClock();
       stopScramble();
       stopCopy();
+      stopPixels();
     };
   }, []);
   return null;

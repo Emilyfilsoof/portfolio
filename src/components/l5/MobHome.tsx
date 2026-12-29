@@ -3,6 +3,7 @@ import { l5 } from '@/data/l5';
 import {
   BIG,
   CREAM,
+  Handwriting,
   Img,
   INK,
   LABEL,
@@ -10,6 +11,7 @@ import {
   Lines,
   MONO,
   MUTE,
+  Portrait,
   S,
   SANS,
   pad2,
@@ -63,34 +65,18 @@ function Hero() {
   const h = l5.hero;
   return (
     <section id="m-top" style={S('position:relative;height:800px;overflow:hidden')}>
-      <h1 aria-label="Emily Rose Shereen Filsoof" style={S('margin:0')}>
-        <span aria-hidden="true" style={S(`position:absolute;left:16px;top:112px;z-index:1;${BIG(136)}`)}>
-          FILS
-        </span>
-        <span aria-hidden="true" style={S(`position:absolute;right:16px;top:468px;z-index:1;${BIG(136)}`)}>
-          OOF
-        </span>
-      </h1>
-      <div style={S('position:absolute;left:50%;top:206px;z-index:2;width:232px;height:300px;margin-left:-116px')}>
-        <Img
-          name="portrait"
-          alt={h.portraitAlt}
-          eager
-          style={S('display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%')}
-        />
+      <Handwriting name="welcome-to" alt={h.welcomeAlt} style="left:14px;top:71px;width:337px" />
+      <div style={S('position:absolute;left:50%;top:206px;width:232px;height:300px;margin-left:-116px')}>
+        <Portrait alt={h.portraitAlt} />
       </div>
-      <Img
-        name="welcome"
-        alt={h.welcomeAlt}
-        eager
-        style={S('position:absolute;left:176px;top:70px;width:190px;height:auto;transform:rotate(-4deg)')}
-      />
+      <Handwriting name="my-portfolio" style="left:18px;top:497px;width:330px" />
+      <Handwriting name="heart" style="left:30px;top:635px;width:77px" />
       <div
         style={S(
-          `position:absolute;right:20px;top:628px;width:250px;${SANS}font-weight:600;font-size:16px;line-height:1.3;letter-spacing:0.02em`,
+          `position:absolute;right:20px;top:642px;width:250px;${SANS}font-weight:600;font-size:16px;line-height:1.3;letter-spacing:0.02em`,
         )}
       >
-        <div style={S('text-align:justify;text-align-last:justify')}>{h.name}</div>
+        <h1 style={S('margin:0;font:inherit;text-align:justify;text-align-last:justify')}>{h.name}</h1>
         <div>{h.kicker}</div>
         <div style={S('text-align:justify;text-align-last:justify')}>{h.years}</div>
       </div>

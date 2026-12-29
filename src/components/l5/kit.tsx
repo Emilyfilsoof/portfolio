@@ -44,6 +44,25 @@ export const BIG = (f: number) =>
 export const src = (name: string) => `/images/l5/${name}.webp`;
 export const size = (name: string) => l5ImageSize[name] ?? [1200, 800];
 
+/** Emily's handwriting, traced from her own note. SVG, so it stays sharp at any size. */
+export function Handwriting({ name, alt = '', style }: { name: 'welcome-to' | 'my-portfolio' | 'heart'; alt?: string; style: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={`/images/l5/write-${name}.svg`} alt={alt} style={S(`position:absolute;height:auto;pointer-events:none;${style}`)} />;
+}
+
+/** The portrait. Opens as pixels (l5.css) and breaks into pixels where you touch it (runtime.ts). */
+export function Portrait({ alt }: { alt: string }) {
+  return (
+    <div className="pxbox" data-pixels="1" style={S('position:relative;width:100%;height:100%')}>
+      <Img name="portrait" alt={alt} eager style={S('display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%')} />
+      <canvas aria-hidden="true" />
+      <span aria-hidden="true" className="px px-32" />
+      <span aria-hidden="true" className="px px-16" />
+      <span aria-hidden="true" className="px px-8" />
+    </div>
+  );
+}
+
 /** An image from /public/images/l5 with its real width and height. */
 export function Img({
   name,

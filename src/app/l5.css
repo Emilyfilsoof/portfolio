@@ -527,6 +527,64 @@ a:focus-visible {
   opacity: 1;
 }
 
+/* Portrait on the front page. It opens as 8, 16 and 32 pixels and then sharp:
+   three tiny copies of the photo on top of it, taken away one by one. Plain CSS,
+   so the first paint is already pixels and nothing waits for a script. */
+.pxbox {
+  overflow: hidden;
+  cursor: pointer;
+}
+.px {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: 50% 25%;
+  image-rendering: pixelated;
+  pointer-events: none;
+  animation: px-off 0.05s step-end forwards;
+}
+.px-8 {
+  animation-delay: 0.6s;
+}
+.px-16 {
+  animation-delay: 0.95s;
+}
+.px-32 {
+  animation-delay: 1.3s;
+}
+@keyframes px-off {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.pxbox canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.px-8 {
+  background-image: url('data:image/webp;base64,UklGRr4AAABXRUJQVlA4TLIAAAAvB8ABAM11IaL/sYvCR/8DbmvbVqL3cacSi1mUQBGk9EEZVEENmrvETuSMTxts2zaSpH3DDTe6/qu76+BGZti2jSMp5e72X/a+f0Q0nh94iR4NfosPIyAgCDA2zUdifAWh5AeAZhrZLb9D3gRdx+8Hf/+9KZ1fvy41mc4bIDy7j9B9ZO8+HevPD0kAQPBClPhH1F+7htuf1Ghrne0l4G++jMPyHbEDapC1vu2jkrTjg0kV');
+}
+.px-16 {
+  background-image: url('data:image/webp;base64,UklGRvABAABXRUJQVlA4TOMBAAAvD8ADAE1cYCGi/9GL8VeQtgHj32t3FUxA/8Mp2IBk27ZpZ5/78GPbtqtpBFuRcmoppS1/pAMp2bZt23zv4p1uQJIkW7VS9d77uPsc9r8uh+FXbkFuI8mRFJHVszvf899MLSsj5qZfazIAAS85E2+YRJsgB92WHQIBHAxGuQI+oKc8Dg21tZuEI1AWAqaCQm2AAvuY93Qw+ZTml215ZeF0tgkqgIINKkUAHl0YRhSD+Q+tvUnhRRru7EcgKpSClEygl+QHLKLmxh5n/e+Yf9/XWcNXgQCZBgBq1TswRk2bfGPBDTFr6fiqe7niTmc7gYICmHIERYEBWpn5QNndid9gT8QfN33ZJPXFB2VMBoj4B6HfA7H5/959Kb897qvl5XZNBNrFCgIiLKBn6KQe8oqOt5SebvT4jF6/Yo8vdgXaaAPDkxaLqa7wvnuflN/u379D7yb958J9kiSPyGBSAGFC6PinjEgQd/KvutP2TquzpmfXMB4AibBplIPKhqjR/47y1zOENKSeYdMJPszj1uFhpUYPtCGWq93RGFh0IefIGwQwdrjPO5J/5bLV1ALhgA0VbqiLrSfLeDjmpoPGGseI+D96WgtFAyq6EWyYsjtJHggTAiCIzeWM2wompJRIKE9hOTUA');
+}
+.px-32 {
+  background-image: url('data:image/webp;base64,UklGRgIGAABXRUJQVlA4TPUFAAAvH8AHAA0obNu2QZ0d1///2z4R0f+YIVNbX7M9wBV2hyGBSvhexMMh6WYAjEAmXw8YtI3kyBCWP9Lr/R+DkkiSnIbnX9lLeBhRfsiwbRtHvN7vf/9dH9//CcBPPvOY55Fo/zW76zKvz/9Nl0HpIisuyLUwwBAgwQAIBgMEQQAA1GzbNm09c661j571xbaTX/ppFSEFSxHylSC2bdv8/HTfOWevNavhS5Jk1bZt21IrvY82Js+5eK3MUmbX/2RooxWnFNm2bFsZY+7zS6omfhAGulCAoN/jv7NHxFv99C7PIKwMZwADKZzD/jrkxSL7VQhgNZjTh6XAYcioLBISGSwsNEG0Zah4bj439jDT0GoZp3kZG5KNmAnCkGlhKsCwJcRuQGBQYEbE8fncPRNsJQWFYcG/ovAydxkIkmBaKASCyKNSZ4BcgFTaOMwXd6YIaNSclx03zy2neY3buh6DggeESCiZSJCh1SymEzI5tvL3WYdhGZXdvPST5+NYHXtz6ew3fvntea8DYAA0I8QBUJKyDEIJgo2KohUKwHBW6qZzbjn25zZreF85fp3HTYYEjT7YmCQYBCJBRKrGFXWmHG1WwFraA3ts/eZ96Mzbup2sJ7a/AwtAgoTSwKUoYTAaI+Te3D2D7B+GMzJO5di81d2z/PwCAZ1N16ecJzshCEExGBRSskExFZzt/NYqBDSdY6Hu0N379OW33sVX9Kedu/f+cOMx4PNx7oxC4gAjM8laTNJpyaztD0wEm+nLqn13Of3y4Xd3+cUx79LTb+654ldnnrh8wQBgtCAhB9K4kJNQiX+ioNbB+VAffLD1dcs9b+KO/6/7uPHh+O3Xa8/ZfXTZV432/uSwJJFMgmmJsapmNrMgtQflnAod/XTRXx1+6qLf+utf7v5gf87B+zl2zuKtq/88wNcf2SfDi0ciCt05a0zXpE0fkVgapaXywza/fnrPZk/3pn1wfjFqLZo69vZ2uuk456JLFGLiJNNs0u5oAWCEK8KAQ/tue1+5/nHDcfP5xNv2unX7f7f5ozO/vltcxbK1GyYBGDiTQgTCh8ZMDQNw7sC85Dq/3tzlI3+77ae3e63bOf35b2ee/vGLu0dclhcmQQhIpU1lylSqP/7bLWgQrPPb/Ou5E+OSz2/fnbviv33769s/54//rfz277+/aOvkoWvW5UYXZhKamACwLMB/8Y/jw9Bepis5hWUfzett9h7zv//6Q89N7z/2npREx90ChKWRdCSIGlbCIn/iJpTNbO7qbLT+cPvN04fxgFq7XPDbtd1PH98LrnZP3ZuzTIQyA2GBsHAC0Im2cbjUO73ycsYKtYfhnPMPpw9/Vz0dPvv5+z/6M8cqj+F79DAgBYJDUnJFIN6Ke27LBuzfctQ1Su4Pf/DnL3/FHxuenl0/Pb/ZPP/rq/iC3+dP7dscCSA0gEwDwXC9x3WaMmLsLajkzEJNsDuufHB82fniE+Ngvg9yHuX1XN0e76eCNOA2H0tAv+bnu0tVhjPmUZYh9is9GRLABkgJWUHVbCO/mcO2vwBjZVmmVG01T8AOiyHGrooYGBcc60CDYc4M44zMvV5RvI5rya5JYw0NL7VdvvXuF56FKQ1hi9EAyIjkFDGyoh0NADjaCnGPGuiee7GmSdNhVyfj2GXpvr2tnqMUpnEIhJhoZNAtBu/amQxUHpHGe0Qw7bV7Jsu0y1XjoctNTn/11zqfZYaEMA4yWMk02mZby+HOYRpXN7lHQyOxOz+5kKELbpfdWy5wcNfecYuNdFTMGuAhgSyGOLBnu5PGHVINmap410kY7jwfS2nwjnv8pXl86/epcMCMczialTwYEJq5MS0BERSDcEPfzKORfP9ul8nY0b/HFBI+46r/hQI0m8YNHU6n32M0GAUODIDEjJ3N//wt/TyTvJOT15BIYoedSN3PEoL3wcQgOOxCEEZBSeSQkRjnGHmCglINI1cEj7ygMmNacQMwQTl0QIqiCXR9jGXFQO5uqYNJI0XdlEAORYKJhFG8aGIAAogF11xBwBFhCWKCAA==');
+}
+@media (prefers-reduced-motion: reduce) {
+  .px {
+    display: none;
+  }
+  .pxbox {
+    cursor: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .page {
     animation: none;

@@ -146,3 +146,127 @@ export function attachCopy(root: HTMLElement) {
     window.clearTimeout(t);
   };
 }
+
+/**
+ * Pixels in the portrait: big squares where the mouse is, smaller ones around
+ * it, and then the photo gathers itself again. A tap on a phone sends one ring
+ * of pixels out from the finger. Drawn on a canvas over the photo, and the loop
+ * only runs while there are pixels to draw.
+ */
+export function attachPixels(root: HTMLElement) {
+  const box = root.querySelector<HTMLElement>('[data-pixels]');
+  const img = box?.querySelector('img');
+  const cv = box?.querySelector('canvas');
+  const g = cv?.getContext('2d');
+  if (!box || !img || !cv || !g || reduced()) return () => {};
+  const N = 12; // big squares from top to bottom of the photo
+  const FINE = N * 4;
+  const HOLD = 750; // ms from big squares back to the photo
+  const energy = new Float32Array(N * N);
+  let rgb: Uint8ClampedArray | null = null;
+  let ring: { x: number; y: number; t: number } | null = null;
+  let raf = 0;
+  let last = 0;
+
+  const read = () => {
+    if (rgb) return true;
+    if (!img.complete || !img.naturalWidth) return false;
+    const c = document.createElement('canvas');
+    c.width = c.height = FINE;
+    const x = c.getContext('2d');
+    if (!x) return false;
+    x.imageSmoothingQuality = 'high';
+    x.drawImage(img, 0, 0, FINE, FINE);
+    rgb = x.getImageData(0, 0, FINE, FINE).data;
+    return true;
+  };
+  /** Mean colour of a block of k by k fine cells. */
+  const colour = (i: number, j: number, k: number) => {
+    let r = 0;
+    let gr = 0;
+    let b = 0;
+    for (let y = j; y < j + k; y++)
+      for (let x = i; x < i + k; x++) {
+        const p = (y * FINE + x) * 4;
+        r += rgb![p];
+        gr += rgb![p + 1];
+        b += rgb![p + 2];
+      }
+    const n = k * k;
+    return `rgb(${Math.round(r / n)},${Math.round(gr / n)},${Math.round(b / n)})`;
+  };
+  /** The photo is square and fills the height; the sides are cut evenly. */
+  const at = (e: PointerEvent | MouseEvent) => {
+    const r = box.getBoundingClientRect();
+    return { x: (e.clientX - r.left - r.width / 2) / r.height + 0.5, y: (e.clientY - r.top) / r.height };
+  };
+  const heat = (hit: (d: number) => number, x: number, y: number) => {
+    for (let j = 0; j < N; j++)
+      for (let i = 0; i < N; i++) {
+        const v = hit(Math.hypot((i + 0.5) / N - x, (j + 0.5) / N - y));
+        if (v > energy[j * N + i]) energy[j * N + i] = Math.min(1, v);
+      }
+  };
+
+  const frame = (now: number) => {
+    raf = 0;
+    const dt = last ? Math.min(50, now - last) : 16;
+    last = now;
+    const r = box.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.round(r.width * dpr);
+    const h = Math.round(r.height * dpr);
+    if (!w || !h) return;
+    if (cv.width !== w || cv.height !== h) {
+      cv.width = w;
+      cv.height = h;
+    }
+    for (let i = 0; i < energy.length; i++) energy[i] = Math.max(0, energy[i] - dt / HOLD);
+    if (ring) {
+      const reach = (now - ring.t) / 650;
+      heat((d) => (Math.abs(d - reach) < 0.09 ? 1 : 0), ring.x, ring.y);
+      if (reach > 1.2) ring = null;
+    }
+    g.clearRect(0, 0, w, h);
+    const left = (w - h) / 2;
+    const px = (v: number) => Math.round((v / FINE) * h);
+    let alive = !!ring;
+    for (let j = 0; j < N; j++)
+      for (let i = 0; i < N; i++) {
+        const e = energy[j * N + i];
+        if (e <= 0) continue;
+        alive = true;
+        const k = e > 0.6 ? 4 : e > 0.3 ? 2 : 1;
+        for (let b = 0; b < 4; b += k)
+          for (let a = 0; a < 4; a += k) {
+            const x = i * 4 + a;
+            const y = j * 4 + b;
+            g.fillStyle = colour(x, y, k);
+            g.fillRect(left + px(x), px(y), px(x + k) - px(x), px(y + k) - px(y));
+          }
+      }
+    if (alive) kick();
+    else last = 0;
+  };
+  const kick = () => {
+    if (!raf) raf = requestAnimationFrame(frame);
+  };
+  const onMove = (e: PointerEvent) => {
+    if (e.pointerType !== 'mouse' || !read()) return;
+    const p = at(e);
+    heat((d) => 1.15 - d / 0.26, p.x, p.y);
+    kick();
+  };
+  const onClick = (e: MouseEvent) => {
+    if (!read()) return;
+    ring = { ...at(e), t: performance.now() };
+    kick();
+  };
+  box.addEventListener('pointermove', onMove);
+  box.addEventListener('click', onClick);
+  return () => {
+    box.removeEventListener('pointermove', onMove);
+    box.removeEventListener('click', onClick);
+    cancelAnimationFrame(raf);
+  };
+}
