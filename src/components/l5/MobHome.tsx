@@ -80,8 +80,8 @@ function Hero() {
         <div>{h.kicker}</div>
         <div style={S('text-align:justify;text-align-last:justify')}>{h.years}</div>
       </div>
-      <div style={S(`position:absolute;left:0;right:0;top:748px;text-align:center;${SANS}font-weight:600;font-size:15px;letter-spacing:0.08em`)}>
-        {h.role}
+      <div style={S(`position:absolute;left:0;right:0;top:738px;text-align:center;${SANS}font-weight:600;font-size:15px;line-height:1.35;letter-spacing:0.08em`)}>
+        <Lines lines={h.role} />
       </div>
     </section>
   );
@@ -404,7 +404,7 @@ function SayHi() {
           <line x1="0" y1="14" x2="100%" y2="2" stroke={CREAM} strokeWidth="1" />
         </svg>
         <span style={S(`${LABEL}font-size:10px;text-align:right`)}>
-          Digital designer
+          Digital designer & development consultant
           <br />
           <span data-clock="1">Copenhagen</span>
         </span>

@@ -135,7 +135,7 @@ function Hero() {
         <div style={S('text-align:justify;text-align-last:justify')}>{h.years}</div>
       </div>
       <div style={S(`position:absolute;left:0;right:0;top:810px;text-align:center;${SANS}font-weight:600;font-size:19px;letter-spacing:0.08em`)}>
-        {h.role}
+        {h.role.join(' ')}
       </div>
     </section>
   );
@@ -489,7 +489,7 @@ function SayHi() {
           <line x1="0" y1="18" x2="100%" y2="2" stroke={CREAM} strokeWidth="1" />
         </svg>
         <span style={S(`${LABEL};text-align:right`)}>
-          Digital designer
+          Digital designer & development consultant
           <br />
           <span data-clock="1">Copenhagen</span>
         </span>
