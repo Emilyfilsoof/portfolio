@@ -68,23 +68,23 @@ export function MobHeader() {
 function Hero() {
   const h = l5.hero;
   return (
-    <section id="m-top" style={S('position:relative;height:630px;overflow:hidden')}>
-      <Handwriting name="welcome-to" alt={h.welcomeAlt} style="left:38px;top:-4px;width:300px" />
-      <div style={S('position:absolute;left:50%;top:116px;width:194px;height:250px;margin-left:-97px')}>
+    <section id="m-top" style={S('position:relative;height:634px;overflow:hidden')}>
+      <Handwriting name="welcome-to" alt={h.welcomeAlt} style="left:38px;top:-12px;width:300px" />
+      <div style={S('position:absolute;left:50%;top:108px;width:186px;height:240px;margin-left:-93px')}>
         <Portrait alt={h.portraitAlt} />
       </div>
-      <Handwriting name="my-portfolio" style="left:40px;top:358px;width:290px" />
-      <Handwriting name="heart" style="left:30px;top:455px;width:77px" />
+      <Handwriting name="my-portfolio" style="left:40px;top:340px;width:290px" />
+      <Handwriting name="heart" style="left:30px;top:435px;width:77px" />
       <div
         style={S(
-          `position:absolute;right:20px;top:474px;width:250px;${SANS}font-weight:600;font-size:16px;line-height:1.3;letter-spacing:0.02em`,
+          `position:absolute;right:20px;top:454px;width:250px;${SANS}font-weight:600;font-size:16px;line-height:1.3;letter-spacing:0.02em`,
         )}
       >
         <h1 style={S('margin:0;font:inherit;text-align:justify;text-align-last:justify')}>{h.name}</h1>
         <div>{h.kicker}</div>
         <div style={S('text-align:justify;text-align-last:justify')}>{h.years}</div>
       </div>
-      <div style={S(`position:absolute;left:0;right:0;top:548px;text-align:center;${SANS}font-weight:600;font-size:15px;line-height:1.35;letter-spacing:0.08em`)}>
+      <div style={S(`position:absolute;left:0;right:0;top:552px;text-align:center;${SANS}font-weight:600;font-size:15px;line-height:1.35;letter-spacing:0.08em`)}>
         <Lines lines={h.role} />
       </div>
     </section>
