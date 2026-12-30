@@ -95,6 +95,9 @@ export default function DeskRuntime() {
       mouse.label = t ? t.getAttribute('data-view') ?? '' : '';
       kick();
     };
+    const onClick = (e: MouseEvent) => {
+      if (e.detail) onMove(e); // not for the keyboard, which has no position
+    };
     const onLeave = () => {
       mouse.label = '';
       kick();
@@ -104,6 +107,7 @@ export default function DeskRuntime() {
     document.addEventListener('scroll', kick, { passive: true, capture: true });
     window.addEventListener('resize', onResize);
     root.addEventListener('mousemove', onMove);
+    root.addEventListener('click', onClick); // a click can change what the label should say
     root.addEventListener('mouseleave', onLeave);
     t0 = performance.now();
     bind();
@@ -118,6 +122,7 @@ export default function DeskRuntime() {
       document.removeEventListener('scroll', kick, { capture: true });
       window.removeEventListener('resize', onResize);
       root.removeEventListener('mousemove', onMove);
+      root.removeEventListener('click', onClick);
       root.removeEventListener('mouseleave', onLeave);
       stopClock();
       stopScramble();

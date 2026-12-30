@@ -112,6 +112,7 @@ export const l5 = {
     open: 'Open to new opportunities in digital & product design, AI & technology',
     openAlt: 'Open to work',
     click: 'Click to plant',
+    clickFlower: 'Click to change color',
     tap: 'Tap to plant',
   },
 

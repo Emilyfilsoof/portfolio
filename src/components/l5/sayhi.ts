@@ -1,10 +1,12 @@
 /**
  * The flower in Say hi. It grows from one pixel, like the one on Emily's
- * LinkedIn cover, turns back to pixels under the mouse, and every click plants
- * another. Drawn on one canvas in design units, by one loop that only runs
- * while something moves and the section is on screen. Under
- * prefers-reduced-motion the flowers stand finished and still.
+ * LinkedIn cover, and turns back to pixels under the mouse. A click beside it
+ * plants another, a click on a flower changes its colour. Drawn on one canvas
+ * in design units, by one loop that only runs while something moves and the
+ * section is on screen. Under prefers-reduced-motion the flowers stand
+ * finished and still.
  */
+import { l5 } from '@/data/l5';
 import { reduced } from './runtime';
 
 const CREAM = '#EDE8DE';
@@ -29,6 +31,8 @@ type Scene = {
   /** Draws one frame and says whether there is more to come. */
   draw: (now: number, dt: number, mouse: Point | null) => boolean;
   click: (p: Point) => void;
+  /** Whether a click here lands on a flower. */
+  over: (p: Point) => boolean;
 };
 
 const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -126,7 +130,19 @@ function flowers(s: Stage): Scene {
     return at < 4;
   };
 
+  /** The flower on top at this point, by its drawn outline. */
+  const hit = (p: Point) => {
+    for (let i = all.length - 1; i >= 0; i--) {
+      const f = all[i];
+      const dx = p.x - f.x;
+      const dy = p.y - f.y;
+      if (!f.gone && Math.hypot(dx, dy) < petal(Math.atan2(dx, -dy), f.turn) * f.size + 3) return f;
+    }
+    return null;
+  };
+
   return {
+    over: (p) => !!hit(p),
     draw(now, dt, mouse) {
       let more = false;
       for (let i = all.length - 1; i >= 0; i--) if (all[i].gone && now - all[i].gone > 900) all.splice(i, 1);
@@ -147,10 +163,11 @@ function flowers(s: Stage): Scene {
     },
     click(p) {
       const now = performance.now();
-      if (Math.hypot(p.x - main.x, p.y - main.y) < main.size * 0.3) {
-        main.pair = (main.pair + 1) % PAIRS.length;
-        main.born = now;
-        main.heat.fill(0);
+      const f = hit(p);
+      if (f) {
+        f.pair = (f.pair + 1) % PAIRS.length;
+        f.born = now;
+        f.heat.fill(0);
         return;
       }
       const size = (s.phone ? 56 : 80) + Math.random() * (s.phone ? 50 : 90);
@@ -203,9 +220,15 @@ export function attachSayHi(root: HTMLElement) {
     const r = box.getBoundingClientRect();
     return { x: ((e.clientX - r.left) / r.width) * s.w, y: ((e.clientY - r.top) / r.height) * s.h };
   };
+  /** The words by the mouse say what a click will do. DeskRuntime shows them. */
+  const label = (p: Point) => {
+    if (phone) return;
+    box.dataset.view = scene?.over(p) ? l5.sayHi.clickFlower : l5.sayHi.click;
+  };
   const onMove = (e: PointerEvent) => {
     if (e.pointerType !== 'mouse') return;
     mouse = at(e);
+    label(mouse);
     kick();
   };
   const onLeave = () => {
@@ -213,7 +236,9 @@ export function attachSayHi(root: HTMLElement) {
     kick();
   };
   const onClick = (e: MouseEvent) => {
-    scene?.click(at(e));
+    const p = at(e);
+    scene?.click(p);
+    label(p);
     kick();
   };
   const io = new IntersectionObserver(
