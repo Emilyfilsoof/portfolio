@@ -41,6 +41,34 @@ export default function MobRuntime() {
       on(nav, 'click', (ev: MouseEvent) => {
         if ((ev.target as Element).closest('a')) set(false);
       });
+      // A tap on the page behind it, or Escape, closes the menu too.
+      on(document, 'pointerdown', (ev: PointerEvent) => {
+        if (nav.classList.contains('open') && !(ev.target as Element).closest('.mhdr')) set(false);
+      });
+      on(document, 'keydown', (ev: KeyboardEvent) => {
+        if (ev.key === 'Escape' && nav.classList.contains('open')) {
+          set(false);
+          mb.focus();
+        }
+      });
+    }
+
+    // ---- the header turns dark over Say hi, as on the desktop (a few px early, since the menu lands exactly on the edge) ----
+    const hdr = root.querySelector<HTMLElement>('.mhdr');
+    const hi = root.querySelector<HTMLElement>('#m-sayhi');
+    if (hdr && hi) {
+      let raf = 0;
+      const check = () => {
+        raf = 0;
+        hdr.classList.toggle('mhdr-dark', hi.getBoundingClientRect().top <= hdr.getBoundingClientRect().bottom + 8);
+      };
+      const ask = () => {
+        if (!raf) raf = requestAnimationFrame(check);
+      };
+      on(window, 'scroll', ask, { passive: true });
+      on(window, 'resize', ask);
+      off.push(() => cancelAnimationFrame(raf));
+      check();
     }
 
     /** A tap that turned into a drag must not also open the link. */

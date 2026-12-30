@@ -484,15 +484,38 @@ a:focus-visible {
 .mphone:active {
   cursor: grabbing;
 }
+.mhdr {
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.mhdr.mhdr-dark {
+  background: rgba(10, 10, 10, 0.92) !important;
+  color: var(--cream);
+}
+.mhdr.mhdr-dark .mnav {
+  background: #0a0a0a !important;
+}
+.mhdr.mhdr-dark a:focus-visible,
+.mhdr.mhdr-dark button:focus-visible {
+  outline-color: var(--cream);
+}
+/* A small text link with room for a thumb around it */
+.hit {
+  position: relative;
+}
+.hit::after {
+  content: '';
+  position: absolute;
+  inset: -12px -10px;
+}
 .mnav {
   height: 0;
   visibility: hidden;
-  transition: height 0.35s ease, visibility 0s 0.35s;
+  transition: height 0.35s ease, background 0.3s ease, visibility 0s 0.35s;
 }
 .mnav.open {
   height: 250px;
   visibility: visible;
-  transition: height 0.35s ease;
+  transition: height 0.35s ease, background 0.3s ease;
 }
 
 /* Portrait on the front page. It opens as 8, 16 and 32 pixels and then sharp:

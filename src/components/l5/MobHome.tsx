@@ -35,6 +35,7 @@ export function MobHeader() {
   ];
   return (
     <header
+      className="mhdr"
       style={S(
         `position:sticky;top:0;z-index:40;height:52px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;background:rgba(250,250,248,0.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);${LABEL}font-size:12px`,
       )}
@@ -42,7 +43,7 @@ export function MobHeader() {
       <Link href="/#m-top" style={S(plain)}>
         Emily Rose Filsoof
       </Link>
-      <button type="button" className="mmenu" data-noscramble="1" aria-expanded="false" aria-controls="mnav" style={S(plain)}>
+      <button type="button" className="mmenu" data-noscramble="1" aria-expanded="false" aria-controls="mnav" style={S(`${plain};align-self:stretch;padding:0 20px;margin:0 -20px`)}>
         Menu
       </button>
       <nav
@@ -291,7 +292,7 @@ function Cv() {
         emilysfilsoof@icloud.com
         <br />
         {l5.phone} ·{' '}
-        <a className="u" href="https://www.linkedin.com/in/emilyrosefilsoof">
+        <a className="u hit" href="https://www.linkedin.com/in/emilyrosefilsoof">
           LinkedIn ↗
         </a>
       </F>
