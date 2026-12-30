@@ -507,6 +507,31 @@ a:focus-visible {
   position: absolute;
   inset: -12px -10px;
 }
+/* Skills and Tools in the CV on the phone: folded, with a plus that turns into a minus */
+.fold:first-child {
+  border-top: 1px solid rgba(20, 20, 20, 0.14);
+}
+.fold summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+.fold summary::after {
+  content: '';
+  width: 13px;
+  height: 13px;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+}
+.fold[open] summary::after {
+  background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat;
+}
 .mnav {
   height: 0;
   visibility: hidden;

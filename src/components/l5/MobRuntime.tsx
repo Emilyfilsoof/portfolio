@@ -419,8 +419,8 @@ export default function MobRuntime() {
     });
 
     // ---- websites on the home page: a stack of phones, one site each ----
-    // Drag the front phone up and down to scroll it (it also scrolls itself),
-    // throw it sideways for the next site, tap the screen to open the site.
+    // The front phone scrolls itself; a mouse can also drag it up and down, but a
+    // finger moving up or down scrolls the page. Throw it sideways for the next site, tap the screen to open the site.
     root.querySelectorAll<HTMLElement>('.mstack').forEach((stack) => {
       const sec = stack.closest('.msec');
       const phones = [...stack.querySelectorAll<HTMLElement>('.mphone')];
@@ -541,6 +541,10 @@ export default function MobRuntime() {
           if (!axis && (Math.abs(mx) > 6 || Math.abs(my) > 6)) {
             axis = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
             moved = true;
+            if (axis === 'y' && ev.pointerType !== 'mouse') {
+              dragging = false; // the page takes it from here
+              return;
+            }
             try {
               ph.setPointerCapture(pid);
             } catch {

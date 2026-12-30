@@ -64,26 +64,27 @@ export function MobHeader() {
   );
 }
 
+/** Sized so all of it, down to the title, is on the first screen of an iPhone in Safari. */
 function Hero() {
   const h = l5.hero;
   return (
-    <section id="m-top" style={S('position:relative;height:800px;overflow:hidden')}>
-      <Handwriting name="welcome-to" alt={h.welcomeAlt} style="left:14px;top:71px;width:337px" />
-      <div style={S('position:absolute;left:50%;top:206px;width:232px;height:300px;margin-left:-116px')}>
+    <section id="m-top" style={S('position:relative;height:630px;overflow:hidden')}>
+      <Handwriting name="welcome-to" alt={h.welcomeAlt} style="left:38px;top:-4px;width:300px" />
+      <div style={S('position:absolute;left:50%;top:116px;width:194px;height:250px;margin-left:-97px')}>
         <Portrait alt={h.portraitAlt} />
       </div>
-      <Handwriting name="my-portfolio" style="left:18px;top:497px;width:330px" />
-      <Handwriting name="heart" style="left:30px;top:635px;width:77px" />
+      <Handwriting name="my-portfolio" style="left:40px;top:358px;width:290px" />
+      <Handwriting name="heart" style="left:30px;top:455px;width:77px" />
       <div
         style={S(
-          `position:absolute;right:20px;top:642px;width:250px;${SANS}font-weight:600;font-size:16px;line-height:1.3;letter-spacing:0.02em`,
+          `position:absolute;right:20px;top:474px;width:250px;${SANS}font-weight:600;font-size:16px;line-height:1.3;letter-spacing:0.02em`,
         )}
       >
         <h1 style={S('margin:0;font:inherit;text-align:justify;text-align-last:justify')}>{h.name}</h1>
         <div>{h.kicker}</div>
         <div style={S('text-align:justify;text-align-last:justify')}>{h.years}</div>
       </div>
-      <div style={S(`position:absolute;left:0;right:0;top:738px;text-align:center;${SANS}font-weight:600;font-size:15px;line-height:1.35;letter-spacing:0.08em`)}>
+      <div style={S(`position:absolute;left:0;right:0;top:548px;text-align:center;${SANS}font-weight:600;font-size:15px;line-height:1.35;letter-spacing:0.08em`)}>
         <Lines lines={h.role} />
       </div>
     </section>
@@ -180,12 +181,13 @@ export const phoneTravel = (name: string) => {
   return Math.round(-((PVW * h) / w - PVH));
 };
 
-export function PhoneFrame({ children, style }: { children: React.ReactNode; style: string }) {
+/** `pan`: a finger moving up or down scrolls the page, not the screen in the phone. */
+export function PhoneFrame({ children, style, pan }: { children: React.ReactNode; style: string; pan?: boolean }) {
   return (
     <div
       className="mphone"
       style={S(
-        `${style};touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;width:${PW}px;height:${PHH}px;background:#0E0E0E;border-radius:36px;box-shadow:inset 0 0 0 1.5px #3A3A3A,0 18px 34px -14px rgba(28,26,24,.4)`,
+        `${style};touch-action:${pan ? 'pan-y' : 'none'};user-select:none;-webkit-user-select:none;cursor:grab;width:${PW}px;height:${PHH}px;background:#0E0E0E;border-radius:36px;box-shadow:inset 0 0 0 1.5px #3A3A3A,0 18px 34px -14px rgba(28,26,24,.4)`,
       )}
     >
       <div style={S(`position:absolute;left:${PBZ}px;top:${PBZ}px;width:${PVW}px;height:${PVH}px`)}>{children}</div>
@@ -240,7 +242,7 @@ function Websites() {
       {/* A stack of phones, one site in each, like the pile of project sheets. */}
       <div className="mstack" style={S(`position:absolute;left:50%;top:130px;width:${PW}px;height:${PHH}px;margin-left:-${PW / 2}px`)}>
         {svs.map((sv, i) => (
-          <PhoneFrame key={sv.s.id} style={`position:absolute;left:0;top:0;z-index:${10 - i}`}>
+          <PhoneFrame key={sv.s.id} pan style={`position:absolute;left:0;top:0;z-index:${10 - i}`}>
             <PhoneScreen i={i} name={sv.v.phone} alt={`Screenshot of ${sv.s.title} on a phone`} on href={`/client/${sv.s.id}`} title={sv.s.title} />
           </PhoneFrame>
         ))}
@@ -270,10 +272,24 @@ function F({ label, children }: { label: string; children: React.ReactNode }) {
   );
 }
 
+/** A list that stays folded until you tap its name. */
+function Fold({ label, lines }: { label: string; lines: string[] }) {
+  return (
+    <details className="fold" style={S(`border-bottom:1px solid ${LINE}`)}>
+      <summary style={S(`${LABEL}font-size:11px`)}>
+        <span>{label}</span>
+      </summary>
+      <div style={S(`padding:2px 0 20px;${SANS}font-size:14px;line-height:1.7`)}>
+        <Lines lines={lines} />
+      </div>
+    </details>
+  );
+}
+
 function Cv() {
   const c = l5.cv;
   return (
-    <section id="m-cv" style={S('position:relative;padding:80px 24px 90px;scroll-margin-top:52px')}>
+    <section id="m-cv" style={S('position:relative;padding:80px 24px 70px;scroll-margin-top:52px')}>
       <h2 style={S(`margin:0;text-align:center;${BIG(50)}`)}>
         CURRICULUM
         <br />
@@ -281,7 +297,15 @@ function Cv() {
       </h2>
       <div style={S(`margin-top:16px;text-align:center;${LABEL}font-size:11px`)}>{c.sub}</div>
       <div style={S(`margin-top:6px;text-align:center;${LABEL}font-size:11px`)}>{c.note}</div>
-      <div style={S('margin-top:44px;display:grid;grid-template-columns:1fr 1fr;column-gap:20px')}>
+      <div style={S('margin-top:26px;display:flex;justify-content:center;gap:12px')}>
+        <a className="btn" href={l5.cvPdf} download>
+          Download CV ↓
+        </a>
+        <a className="btn" href={profile.contact.linkedinHref}>
+          LinkedIn ↗
+        </a>
+      </div>
+      <div style={S('margin-top:40px;display:grid;grid-template-columns:1fr 1fr;column-gap:20px')}>
         {c.fields.map(([l, v]) => (
           <F key={v} label={l}>
             {v}
@@ -308,27 +332,9 @@ function Cv() {
           </div>
         ))}
       </div>
-      <div style={S('margin-top:40px;display:grid;grid-template-columns:1fr;row-gap:32px')}>
-        <div>
-          <div style={S(`${LABEL}font-size:11px`)}>Skills</div>
-          <div style={S(`margin-top:10px;${SANS}font-size:14px;line-height:1.7`)}>
-            <Lines lines={c.skills} />
-          </div>
-        </div>
-        <div>
-          <div style={S(`${LABEL}font-size:11px`)}>Tools</div>
-          <div style={S(`margin-top:10px;${SANS}font-size:14px;line-height:1.7`)}>
-            <Lines lines={c.tools} />
-          </div>
-        </div>
-      </div>
-      <div style={S('margin-top:48px;display:flex;flex-direction:column;align-items:center;gap:12px')}>
-        <a className="btn" href={l5.cvPdf} download>
-          Download full CV (PDF) ↓
-        </a>
-        <a className="btn" href={profile.contact.linkedinHref}>
-          LinkedIn ↗
-        </a>
+      <div style={S('margin-top:40px')}>
+        <Fold label="Skills" lines={c.skills} />
+        <Fold label="Tools" lines={c.tools} />
       </div>
     </section>
   );
