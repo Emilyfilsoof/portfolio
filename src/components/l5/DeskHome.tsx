@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { l5 } from '@/data/l5';
+import { profile } from '@/data/profile';
 import {
   BIG,
   BODY,
@@ -23,7 +24,7 @@ import {
   siteViews,
   type ProjectView,
 } from './kit';
-import { EmailCard } from './DeskParts';
+import { HiPick } from './DeskParts';
 
 const CY = 430;
 
@@ -455,7 +456,7 @@ function SayHi() {
       className="bleed"
       style={S(`position:relative;height:960px;scroll-margin-top:64px;background:#0A0A0A;color:${CREAM}`)}
     >
-      <h2 aria-label="Say hi" style={S(`position:absolute;left:0;right:0;top:${CY - 125}px;margin:0;display:flex;justify-content:center;${BIG(190)}`)}>
+      <h2 aria-label="Say hi" className="hiword" style={S(`position:absolute;left:0;right:0;top:${CY - 125}px;margin:0;display:flex;justify-content:center;${BIG(190)}`)}>
         <span data-kl="1" aria-hidden="true" style={S('display:inline-block;white-space:pre;will-change:transform')}>
           {'SAY '}
         </span>
@@ -463,26 +464,35 @@ function SayHi() {
           HI
         </span>
       </h2>
-      <div data-kimg="1" style={S('position:absolute;left:570px;top:120px')}>
-        <EmailCard />
+      <div data-hi="desk" aria-hidden="true" className="hibox" style={S('position:absolute;left:0;top:0;width:1440px;height:690px')}>
+        <canvas />
       </div>
       <Img
         name="open-to-work"
         alt={l5.sayHi.openAlt}
-        style={S('position:absolute;left:800px;top:560px;width:360px;height:auto;transform:rotate(-7deg)')}
+        style={S('position:absolute;left:800px;top:560px;width:360px;height:auto;transform:rotate(-7deg);pointer-events:none')}
       />
-      <div style={S(`position:absolute;left:0;right:0;top:720px;text-align:center;${LABEL}`)}>
-        {l5.sayHi.open}
-        <br />
-        {l5.phone} ·{' '}
-        <a className="u" href="https://www.linkedin.com/in/emilyrosefilsoof">
+      <div style={S(`position:absolute;left:0;right:0;top:712px;text-align:center;${SANS}font-size:38px;font-weight:500;letter-spacing:-0.01em;line-height:1.2`)}>
+        <button type="button" className="lnk" data-copy="1" aria-label="Copy email address">
+          {profile.contact.email}
+        </button>
+        <span data-copied="1" aria-live="polite" style={S(`position:absolute;left:0;right:0;top:-18px;${MONO}font-size:12px;letter-spacing:0.06em`)} />
+      </div>
+      <div style={S(`position:absolute;left:0;right:0;top:772px;text-align:center;${LABEL}`)}>
+        <a className="u" href={`tel:${profile.contact.phoneHref}`}>
+          {l5.phone}
+        </a>{' '}
+        ·{' '}
+        <a className="u" href={profile.contact.linkedinHref}>
           LinkedIn ↗
         </a>{' '}
         ·{' '}
         <a className="u" href={l5.cvPdf} download>
           CV (PDF) ↓
         </a>
+        <div style={S('margin-top:10px')}>{l5.sayHi.open}</div>
       </div>
+      <HiPick />
       <div style={S('position:absolute;left:100px;right:100px;bottom:44px;display:flex;align-items:flex-end;gap:16px')}>
         <span style={S(`${SANS}font-size:28px;font-weight:500;white-space:nowrap`)}>EMILY ROSE FILSOOF</span>
         <svg aria-hidden="true" height="20" style={S('flex:1')}>

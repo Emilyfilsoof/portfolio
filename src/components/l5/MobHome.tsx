@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { l5 } from '@/data/l5';
+import { profile } from '@/data/profile';
+import { HiPick } from './DeskParts';
 import {
   BIG,
   CREAM,
@@ -330,36 +332,32 @@ function Cv() {
 
 function SayHi() {
   return (
-    <section id="m-sayhi" data-dark="1" style={S(`position:relative;background:#0A0A0A;color:${CREAM};padding:70px 0 40px;overflow:hidden;scroll-margin-top:52px`)}>
-      {/* The big SAY HI is a desktop thing; on the phone the envelope is enough. Kept for screen readers. */}
+    <section id="m-sayhi" data-dark="1" style={S(`position:relative;background:#0A0A0A;color:${CREAM};padding:20px 0 40px;overflow:hidden;scroll-margin-top:52px`)}>
+      {/* The big SAY HI is a desktop thing; on the phone the pixels are enough. Kept for screen readers. */}
       <h2 style={S('position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0')}>Say hi</h2>
-      <div>
-        <div style={S('position:relative;width:260px;margin:0 auto')}>
-          <Img name="env-dark" alt="" style={S('display:block;width:260px;height:auto')} />
-          <div style={S('position:absolute;left:16px;width:228px;top:146px;text-align:center;color:#2B2622')}>
-            <div style={S("font-family:'Instrument Serif',serif;font-size:15px")}>
-              <a href="mailto:emilysfilsoof@icloud.com">emilysfilsoof@icloud.com</a>
-            </div>
-            <div style={S(`${MONO}font-size:8.5px;letter-spacing:0.1em;margin-top:6px;line-height:1.8`)}>
-              {l5.phone}
-              <br />
-              <a href="https://www.linkedin.com/in/emilyrosefilsoof">LinkedIn ↗</a>
-            </div>
-          </div>
-        </div>
+      <HiPick />
+      <div data-hi="phone" aria-hidden="true" className="hibox" style={S('position:relative;width:390px;height:380px')}>
+        <canvas />
+        <span data-hint="1" data-noscramble="1" style={S(`position:absolute;left:24px;bottom:-6px;${LABEL}font-size:11px`)} />
       </div>
-      <Img name="open-to-work" alt={l5.sayHi.openAlt} style={S('position:relative;z-index:2;display:block;width:190px;height:auto;margin:-34px 0 0 182px;transform:rotate(-7deg)')} />
-      <div style={S(`margin:40px 24px 0;text-align:center;${LABEL}font-size:11px`)}>
-        {l5.sayHi.open}
-        <br />
-        <a className="u" href="https://www.linkedin.com/in/emilyrosefilsoof">
-          LinkedIn ↗
-        </a>{' '}
-        ·{' '}
-        <a className="u" href={l5.cvPdf} download>
-          CV (PDF) ↓
+      <Img name="open-to-work" alt={l5.sayHi.openAlt} style={S('position:relative;z-index:2;display:block;width:190px;height:auto;margin:-40px 0 0 182px;transform:rotate(-7deg);pointer-events:none')} />
+      <div style={S('margin:34px 20px 0;text-align:center')}>
+        <a href={`mailto:${profile.contact.email}`} style={S(`display:inline-block;padding:8px 0;${SANS}font-size:25px;font-weight:500;letter-spacing:-0.01em`)}>
+          {profile.contact.email}
         </a>
       </div>
+      <div style={S(`margin:2px 16px 0;display:flex;justify-content:center;gap:18px;${LABEL}font-size:11px`)}>
+        <a href={`tel:${profile.contact.phoneHref}`} style={S('padding:12px 0')}>
+          <span className="u">{l5.phone}</span>
+        </a>
+        <a href={profile.contact.linkedinHref} style={S('padding:12px 0')}>
+          <span className="u">LinkedIn ↗</span>
+        </a>
+        <a href={l5.cvPdf} download style={S('padding:12px 0')}>
+          <span className="u">CV (PDF) ↓</span>
+        </a>
+      </div>
+      <div style={S(`margin:10px 24px 0;text-align:center;${LABEL}font-size:11px`)}>{l5.sayHi.open}</div>
       <div style={S('margin:70px 20px 0;display:flex;align-items:flex-end;gap:12px')}>
         <span style={S(`${SANS}font-size:17px;font-weight:500;white-space:nowrap`)}>EMILY ROSE FILSOOF</span>
         <svg aria-hidden="true" height="16" style={S('flex:1')}>

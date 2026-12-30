@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { attachCopy, attachPixels, attachScramble, reduced, startClocks } from './runtime';
+import { attachSayHi } from './sayhi';
 
 /**
  * Desktop behaviour: SAY HI opens as you scroll to it, the header line shows
@@ -111,6 +112,7 @@ export default function DeskRuntime() {
     const stopScramble = attachScramble(root, false);
     const stopCopy = attachCopy(root);
     const stopPixels = attachPixels(root);
+    const stopHi = attachSayHi(root);
     return () => {
       cancelAnimationFrame(raf);
       document.removeEventListener('scroll', kick, { capture: true });
@@ -121,6 +123,7 @@ export default function DeskRuntime() {
       stopScramble();
       stopCopy();
       stopPixels();
+      stopHi();
     };
   }, []);
   return null;

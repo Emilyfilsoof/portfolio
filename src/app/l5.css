@@ -557,3 +557,45 @@ a:focus-visible {
     transform: none !important;
   }
 }
+
+/* Say hi: the pixels are one canvas; see src/components/l5/sayhi.ts */
+.hibox {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.hibox canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+[data-show='3'] .hiword {
+  opacity: 0;
+}
+/* Preview only: the numbers that switch between the three proposals */
+.hipick {
+  position: absolute;
+  z-index: 5;
+  right: 20px;
+  top: 90px;
+  display: flex;
+  gap: 8px;
+}
+.hipick button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--cream);
+  background: #0a0a0a;
+  color: var(--cream);
+  font: 700 14px/1 'Courier Prime', monospace;
+  cursor: pointer;
+}
+.hipick button[aria-pressed='true'] {
+  background: var(--cream);
+  color: #0a0a0a;
+}
+.mb .hipick {
+  position: static;
+  justify-content: center;
+  padding-bottom: 6px;
+}

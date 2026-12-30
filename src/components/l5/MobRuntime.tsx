@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { attachPixels, attachScramble, reduced, startClocks } from './runtime';
+import { attachSayHi } from './sayhi';
 
 /**
  * Phone behaviour: the menu, the pile of project sheets you flick away, the
@@ -605,6 +606,7 @@ export default function MobRuntime() {
     const stopClock = startClocks(root, 20000);
     const stopScramble = attachScramble(root, true);
     const stopPixels = attachPixels(root);
+    const stopHi = attachSayHi(root);
     return () => {
       off.forEach((f) => f());
       ios.forEach((o) => o.disconnect());
@@ -612,6 +614,7 @@ export default function MobRuntime() {
       stopClock();
       stopScramble();
       stopPixels();
+      stopHi();
     };
   }, []);
   return null;
