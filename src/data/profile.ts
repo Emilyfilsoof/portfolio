@@ -10,7 +10,7 @@ export const profile = {
   kicker: 'Digital designer · UX · AI',
   positioning: 'Research, interaction, and the build.',
   location: 'Copenhagen, Denmark',
-  availability: 'Open to new opportunities in digital & product design, AI & technology',
+  availability: 'Open to new opportunities in design, business & technology',
   intro:
     'Digital designer with an MSc in Digital Design and Interactive Technologies from the IT University of Copenhagen and a background in Information Studies. I work across UX, interaction design and web, from research and concept development through to finished design and implementation.',
   aboutParagraphs: [

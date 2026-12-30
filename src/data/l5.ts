@@ -109,7 +109,8 @@ export const l5 = {
   },
 
   sayHi: {
-    open: 'Open to new opportunities in digital & product design, AI & technology',
+    open: 'Open to new opportunities in design, business & technology',
+    title: 'Digital designer & development consultant',
     openAlt: 'Open to work',
     click: 'Click to plant',
     clickFlower: 'Click to change color',

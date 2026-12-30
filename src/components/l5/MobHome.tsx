@@ -5,6 +5,7 @@ import {
   BIG,
   CREAM,
   Handwriting,
+  Heart,
   Img,
   INK,
   LABEL,
@@ -355,17 +356,18 @@ function SayHi() {
           <span className="u">CV (PDF) ↓</span>
         </a>
       </div>
-      <div style={S(`margin:10px 24px 0;text-align:center;${LABEL}font-size:11px`)}>{l5.sayHi.open}</div>
-      <div style={S('margin:70px 20px 0;display:flex;align-items:flex-end;gap:12px')}>
-        <span style={S(`${SANS}font-size:17px;font-weight:500;white-space:nowrap`)}>EMILY ROSE FILSOOF</span>
-        <svg aria-hidden="true" height="16" style={S('flex:1')}>
-          <line x1="0" y1="14" x2="100%" y2="2" stroke={CREAM} strokeWidth="1" />
-        </svg>
-        <span style={S(`${LABEL}font-size:10px;text-align:right`)}>
-          Digital designer & development consultant
+      <div style={S(`margin:10px 24px 0;text-align:center;text-wrap:balance;${LABEL}font-size:11px`)}>{l5.sayHi.open}</div>
+      <div className="signoff">
+        <div style={S(`display:flex;justify-content:space-between;white-space:nowrap;${LABEL}font-size:10px;letter-spacing:0.04em`)}>
+          <span>{l5.sayHi.title}</span>
+          <span>Copenhagen</span>
+        </div>
+        <p>
+          EMILY ROSE
           <br />
-          <span data-clock="1">Copenhagen</span>
-        </span>
+          FILSOOF
+          <Heart />
+        </p>
       </div>
     </section>
   );

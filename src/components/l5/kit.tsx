@@ -50,6 +50,11 @@ export function Handwriting({ name, alt = '', style }: { name: 'welcome-to' | 'm
   return <img src={`/images/l5/write-${name}.svg`} alt={alt} style={S(`position:absolute;height:auto;pointer-events:none;${style}`)} />;
 }
 
+/** Emily's <3 in the size and colour of the text around it. The file is dark, so it is used as a mask, cropped to the ink (l5.css). */
+export function Heart() {
+  return <span aria-hidden="true" className="heart" />;
+}
+
 /** The portrait. Opens as pixels (l5.css) and breaks into pixels where you touch it (runtime.ts). */
 export function Portrait({ alt }: { alt: string }) {
   return (

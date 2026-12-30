@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { attachCopy, attachPixels, attachScramble, reduced, startClocks } from './runtime';
+import { attachCopy, attachPixels, attachScramble, reduced } from './runtime';
 import { attachSayHi } from './sayhi';
 
 /**
@@ -112,7 +112,6 @@ export default function DeskRuntime() {
     t0 = performance.now();
     bind();
     if (document.fonts?.ready) document.fonts.ready.then(bind);
-    const stopClock = startClocks(root, 15000);
     const stopScramble = attachScramble(root, false);
     const stopCopy = attachCopy(root);
     const stopPixels = attachPixels(root);
@@ -124,7 +123,6 @@ export default function DeskRuntime() {
       root.removeEventListener('mousemove', onMove);
       root.removeEventListener('click', onClick);
       root.removeEventListener('mouseleave', onLeave);
-      stopClock();
       stopScramble();
       stopCopy();
       stopPixels();

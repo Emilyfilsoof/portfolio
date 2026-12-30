@@ -6,6 +6,7 @@ import {
   BODY,
   CREAM,
   Handwriting,
+  Heart,
   Img,
   INK,
   LABEL,
@@ -453,7 +454,7 @@ function SayHi() {
       data-dark="1"
       data-kopen="380"
       className="bleed"
-      style={S(`position:relative;height:960px;scroll-margin-top:64px;background:#0A0A0A;color:${CREAM}`)}
+      style={S(`position:relative;padding:900px 0 30px;scroll-margin-top:64px;background:#0A0A0A;color:${CREAM}`)}
     >
       <h2 aria-label="Say hi" style={S(`position:absolute;left:0;right:0;top:${CY - 125}px;margin:0;display:flex;justify-content:center;${BIG(190)}`)}>
         <span data-kl="1" aria-hidden="true" style={S('display:inline-block;white-space:pre;will-change:transform')}>
@@ -491,16 +492,15 @@ function SayHi() {
         </a>
         <div style={S('margin-top:10px')}>{l5.sayHi.open}</div>
       </div>
-      <div style={S('position:absolute;left:100px;right:100px;bottom:44px;display:flex;align-items:flex-end;gap:16px')}>
-        <span style={S(`${SANS}font-size:28px;font-weight:500;white-space:nowrap`)}>EMILY ROSE FILSOOF</span>
-        <svg aria-hidden="true" height="20" style={S('flex:1')}>
-          <line x1="0" y1="18" x2="100%" y2="2" stroke={CREAM} strokeWidth="1" />
-        </svg>
-        <span style={S(`${LABEL};text-align:right`)}>
-          Digital designer & development consultant
-          <br />
-          <span data-clock="1">Copenhagen</span>
-        </span>
+      <div className="signoff">
+        <div style={S(`display:flex;justify-content:space-between;${LABEL}`)}>
+          <span>{l5.sayHi.title}</span>
+          <span>Copenhagen</span>
+        </div>
+        <p>
+          EMILY ROSE FILSOOF
+          <Heart />
+        </p>
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { attachPixels, attachScramble, reduced, startClocks } from './runtime';
+import { attachPixels, attachScramble, reduced } from './runtime';
 import { attachSayHi } from './sayhi';
 
 /**
@@ -603,7 +603,6 @@ export default function MobRuntime() {
       }
     });
 
-    const stopClock = startClocks(root, 20000);
     const stopScramble = attachScramble(root, true);
     const stopPixels = attachPixels(root);
     const stopHi = attachSayHi(root);
@@ -611,7 +610,6 @@ export default function MobRuntime() {
       off.forEach((f) => f());
       ios.forEach((o) => o.disconnect());
       rafs.forEach((r) => r && cancelAnimationFrame(r));
-      stopClock();
       stopScramble();
       stopPixels();
       stopHi();

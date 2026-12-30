@@ -7,27 +7,6 @@
 export const reduced = () =>
   typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const fmt = (opts: Intl.DateTimeFormatOptions) => {
-  try {
-    return new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Copenhagen', ...opts }).format(new Date());
-  } catch {
-    return '';
-  }
-};
-
-/** Copenhagen time in [data-clock] elements. */
-export function startClocks(root: Element, every: number) {
-  const tick = () => {
-    const hm = fmt({ hour: '2-digit', minute: '2-digit' });
-    root.querySelectorAll('[data-clock]').forEach((c) => {
-      c.textContent = hm ? 'Copenhagen ' + hm : 'Copenhagen';
-    });
-  };
-  tick();
-  const id = window.setInterval(tick, every);
-  return () => window.clearInterval(id);
-}
-
 /** Small mono labels resolve from random characters, as on the earlier site. */
 export function attachScramble(root: HTMLElement, mobile: boolean) {
   if (reduced()) return () => {};
@@ -39,7 +18,7 @@ export function attachScramble(root: HTMLElement, mobile: boolean) {
   const ok = (el: EventTarget | null): el is HTMLElement => {
     if (!(el instanceof HTMLElement)) return false;
     if (el.childNodes.length !== 1 || el.firstChild!.nodeType !== 3) return false;
-    if (el.closest('[data-clock],[data-crumb],[data-count],[data-copied],[data-noscramble],[aria-hidden="true"]')) return false;
+    if (el.closest('[data-crumb],[data-count],[data-copied],[data-noscramble],[aria-hidden="true"]')) return false;
     const t = el.firstChild!.nodeValue;
     if (!t || t.trim().length < 2 || t.length > 64) return false;
     return /Courier Prime/.test(getComputedStyle(el).fontFamily);
