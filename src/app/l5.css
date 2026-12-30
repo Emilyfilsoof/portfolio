@@ -484,6 +484,17 @@ a:focus-visible {
 .mphone:active {
   cursor: grabbing;
 }
+/* The top of the phone page: what the screen has beyond 680 (in the 390 drawing)
+   goes to the space above the handwriting, above the title and below it. svh
+   does not change when Safari folds its bars away, so nothing jumps. */
+.mtop {
+  --air: 30px;
+}
+@supports (height: 1svh) {
+  .mtop {
+    --air: clamp(0px, 100svh / var(--mz) - 680px, 100px);
+  }
+}
 .mhdr {
   transition: background 0.3s ease, color 0.3s ease;
 }

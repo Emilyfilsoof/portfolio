@@ -64,27 +64,27 @@ export function MobHeader() {
   );
 }
 
-/** Sized so all of it, down to the title, is on the first screen of an iPhone in Safari. */
+/** All of it, down to the title, is on the first screen of an iPhone in Safari. Taller screens get --air (l5.css) to share out. */
 function Hero() {
   const h = l5.hero;
   return (
-    <section id="m-top" style={S('position:relative;height:634px;overflow:hidden')}>
-      <Handwriting name="welcome-to" alt={h.welcomeAlt} style="left:38px;top:-12px;width:300px" />
-      <div style={S('position:absolute;left:50%;top:108px;width:186px;height:240px;margin-left:-93px')}>
+    <section id="m-top" className="mtop" style={S('position:relative;height:calc(640px + var(--air));overflow:hidden')}>
+      <Handwriting name="welcome-to" alt={h.welcomeAlt} style="left:38px;top:calc(-12px + var(--air) * 0.3);width:300px" />
+      <div style={S('position:absolute;left:50%;top:calc(108px + var(--air) * 0.3);width:194px;height:250px;margin-left:-97px')}>
         <Portrait alt={h.portraitAlt} />
       </div>
-      <Handwriting name="my-portfolio" style="left:40px;top:340px;width:290px" />
-      <Handwriting name="heart" style="left:30px;top:435px;width:77px" />
+      <Handwriting name="my-portfolio" style="left:40px;top:calc(350px + var(--air) * 0.3);width:290px" />
+      <Handwriting name="heart" style="left:30px;top:calc(447px + var(--air) * 0.3);width:77px" />
       <div
         style={S(
-          `position:absolute;right:20px;top:454px;width:250px;${SANS}font-weight:600;font-size:16px;line-height:1.3;letter-spacing:0.02em`,
+          `position:absolute;right:20px;top:calc(466px + var(--air) * 0.3);width:250px;${SANS}font-weight:600;font-size:16px;line-height:1.3;letter-spacing:0.02em`,
         )}
       >
         <h1 style={S('margin:0;font:inherit;text-align:justify;text-align-last:justify')}>{h.name}</h1>
         <div>{h.kicker}</div>
         <div style={S('text-align:justify;text-align-last:justify')}>{h.years}</div>
       </div>
-      <div style={S(`position:absolute;left:0;right:0;top:552px;text-align:center;${SANS}font-weight:600;font-size:15px;line-height:1.35;letter-spacing:0.08em`)}>
+      <div style={S(`position:absolute;left:0;right:0;top:calc(572px + var(--air) * 0.7);text-align:center;${SANS}font-weight:600;font-size:15px;line-height:1.35;letter-spacing:0.08em`)}>
         <Lines lines={h.role} />
       </div>
     </section>
