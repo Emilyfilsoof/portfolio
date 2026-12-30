@@ -70,7 +70,6 @@
   --cream: #ede8de;
   --dz: 1;
   --mz: 1;
-  --fw: 1800px; /* the window's width in the desktop design's own units */
 }
 html {
   background: var(--bg);
@@ -574,8 +573,8 @@ a:focus-visible {
 /* The handwritten <3 as a sign-off, cropped to its ink */
 .heart {
   display: inline-block;
-  height: 0.78em;
-  margin: 0 0 -0.05em 0.2em;
+  height: 0.95em;
+  margin: 0 0 -0.12em 0.3em;
   vertical-align: baseline;
   aspect-ratio: 865 / 656;
   background: currentColor;
@@ -583,28 +582,16 @@ a:focus-visible {
   mask: url('/images/l5/write-heart.svg') 52.10% 48.68% / 130.41% 292.85% no-repeat;
 }
 
-/* The last thing on the page: the name from edge to edge, with the same side
-   margins as the header. The sizes are the width divided by the width of the
-   words in em. */
-.signoff p {
+/* The last thing on the page: the name, signed */
+.signoff {
   margin: 0;
+  text-align: center;
+  font-size: 28px;
   font-weight: 500;
-  letter-spacing: -0.015em;
+  line-height: 1.2;
   white-space: nowrap;
 }
-.dk .signoff {
-  width: calc(var(--fw) - 80px);
-  margin-left: calc((1440px - var(--fw)) / 2 + 40px);
-}
-.dk .signoff p {
-  font-size: calc((var(--fw) - 80px) / 11.35);
-  line-height: 1;
-}
 .mb .signoff {
-  margin: 64px 20px 0;
-}
-.mb .signoff p {
-  margin-top: 10px;
-  font-size: 60.8px;
-  line-height: 0.95;
+  margin-top: 56px;
+  font-size: 20px;
 }

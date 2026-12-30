@@ -454,7 +454,7 @@ function SayHi() {
       data-dark="1"
       data-kopen="380"
       className="bleed"
-      style={S(`position:relative;padding:900px 0 30px;scroll-margin-top:64px;background:#0A0A0A;color:${CREAM}`)}
+      style={S(`position:relative;padding:896px 0 44px;scroll-margin-top:64px;background:#0A0A0A;color:${CREAM}`)}
     >
       <h2 aria-label="Say hi" style={S(`position:absolute;left:0;right:0;top:${CY - 125}px;margin:0;display:flex;justify-content:center;${BIG(190)}`)}>
         <span data-kl="1" aria-hidden="true" style={S('display:inline-block;white-space:pre;will-change:transform')}>
@@ -492,16 +492,10 @@ function SayHi() {
         </a>
         <div style={S('margin-top:10px')}>{l5.sayHi.open}</div>
       </div>
-      <div className="signoff">
-        <div style={S(`display:flex;justify-content:space-between;${LABEL}`)}>
-          <span>{l5.sayHi.title}</span>
-          <span>Copenhagen</span>
-        </div>
-        <p>
-          EMILY ROSE FILSOOF
-          <Heart />
-        </p>
-      </div>
+      <p className="signoff">
+        EMILY ROSE FILSOOF
+        <Heart />
+      </p>
     </section>
   );
 }

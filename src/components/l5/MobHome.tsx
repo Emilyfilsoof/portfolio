@@ -357,18 +357,10 @@ function SayHi() {
         </a>
       </div>
       <div style={S(`margin:10px 24px 0;text-align:center;text-wrap:balance;${LABEL}font-size:11px`)}>{l5.sayHi.open}</div>
-      <div className="signoff">
-        <div style={S(`display:flex;justify-content:space-between;white-space:nowrap;${LABEL}font-size:10px;letter-spacing:0.04em`)}>
-          <span>{l5.sayHi.title}</span>
-          <span>Copenhagen</span>
-        </div>
-        <p>
-          EMILY ROSE
-          <br />
-          FILSOOF
-          <Heart />
-        </p>
-      </div>
+      <p className="signoff">
+        EMILY ROSE FILSOOF
+        <Heart />
+      </p>
     </section>
   );
 }

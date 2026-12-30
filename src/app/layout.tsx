@@ -27,7 +27,7 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, them
  * (under about 1190px) it keeps the scale it has at 1190 instead of shrinking
  * further, and takes more of the width.
  */
-const zoomScript = `(function(){var d=document.documentElement;function s(){var w=d.clientWidth||window.innerWidth;var z=Math.min(Math.max(w*0.8/1440,Math.min(0.661,w*0.96/1440)),1.6);d.style.setProperty('--dz',String(z));d.style.setProperty('--fw',w/z+'px');d.style.setProperty('--mz',String(Math.min(w,585)/390));}s();window.addEventListener('resize',s);})();`;
+const zoomScript = `(function(){var d=document.documentElement;function s(){var w=d.clientWidth||window.innerWidth;d.style.setProperty('--dz',String(Math.min(Math.max(w*0.8/1440,Math.min(0.661,w*0.96/1440)),1.6)));d.style.setProperty('--mz',String(Math.min(w,585)/390));}s();window.addEventListener('resize',s);})();`;
 
 export default function L5Layout({ children }: { children: ReactNode }) {
   return (
