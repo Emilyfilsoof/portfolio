@@ -6,7 +6,7 @@ import {
   BODY,
   CREAM,
   Handwriting,
-  Heart,
+  SignOff,
   Img,
   INK,
   LABEL,
@@ -457,7 +457,7 @@ function SayHi() {
       data-dark="1"
       data-kopen="380"
       className="bleed"
-      style={S(`position:relative;padding:974px 0 44px;scroll-margin-top:64px;background:#0A0A0A;color:${CREAM}`)}
+      style={S(`position:relative;padding:950px 0 64px;scroll-margin-top:64px;background:#0A0A0A;color:${CREAM}`)}
     >
       <h2 aria-label="Say hi" style={S(`position:absolute;left:0;right:0;top:${CY - 125}px;margin:0;display:flex;justify-content:center;${BIG(190)}`)}>
         <span data-kl="1" aria-hidden="true" style={S('display:inline-block;white-space:pre;will-change:transform')}>
@@ -483,7 +483,7 @@ function SayHi() {
       </div>
       <div style={S(`position:absolute;left:0;right:0;top:770px;text-align:center;${LABEL}`)}>
         <a href={`tel:${profile.contact.phoneHref}`}>{l5.phone}</a>
-        <div style={S('margin:22px 0;display:flex;justify-content:center;gap:14px')}>
+        <div style={S('margin-top:22px;display:flex;justify-content:center;gap:14px')}>
           <a className="btn" href={profile.contact.linkedinHref}>
             LinkedIn ↗
           </a>
@@ -491,12 +491,8 @@ function SayHi() {
             CV (PDF) ↓
           </a>
         </div>
-        <div style={S('font-size:19px;line-height:1.4')}>{l5.sayHi.open}</div>
       </div>
-      <p className="signoff">
-        EMILY ROSE FILSOOF
-        <Heart />
-      </p>
+      <SignOff text={l5.sayHi.open} />
     </section>
   );
 }

@@ -51,8 +51,22 @@ export function Handwriting({ name, alt = '', style }: { name: 'welcome-to' | 'm
 }
 
 /** Emily's <3 in the size and colour of the text around it. The file is dark, so it is used as a mask, cropped to the ink (l5.css). */
-export function Heart() {
+function Heart() {
   return <span aria-hidden="true" className="heart" />;
+}
+
+/** The big last line of the page. The <3 stays on the same line as the last word. */
+export function SignOff({ text }: { text: string }) {
+  const cut = text.lastIndexOf(' ') + 1;
+  return (
+    <p className="signoff">
+      {text.slice(0, cut)}
+      <span style={S('white-space:nowrap')}>
+        {text.slice(cut)}
+        <Heart />
+      </span>
+    </p>
+  );
 }
 
 /** The portrait. Opens as pixels (l5.css) and breaks into pixels where you touch it (runtime.ts). */

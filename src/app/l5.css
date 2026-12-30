@@ -582,8 +582,8 @@ a:focus-visible {
 /* The handwritten <3 as a sign-off, cropped to its ink */
 .heart {
   display: inline-block;
-  height: 0.95em;
-  margin: 0 0 -0.12em 0.3em;
+  height: 0.8em;
+  margin: 0 0 -0.06em 0.24em;
   vertical-align: baseline;
   aspect-ratio: 865 / 656;
   background: currentColor;
@@ -591,16 +591,17 @@ a:focus-visible {
   mask: url('/images/l5/write-heart.svg') 52.10% 48.68% / 130.41% 292.85% no-repeat;
 }
 
-/* The last thing on the page: the name, signed */
+/* The last thing on the page: what Emily is open to, big, with her <3 */
 .signoff {
-  margin: 0;
+  margin: 0 100px;
   text-align: center;
-  font-size: 28px;
+  text-wrap: balance;
+  font-size: 68px;
   font-weight: 500;
-  line-height: 1.2;
-  white-space: nowrap;
+  letter-spacing: -0.015em;
+  line-height: 1.06;
 }
 .mb .signoff {
-  margin-top: 56px;
-  font-size: 20px;
+  margin: 64px 16px 0;
+  font-size: 39px;
 }
