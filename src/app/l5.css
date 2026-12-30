@@ -231,6 +231,15 @@ img {
   color: var(--ink);
   opacity: 1;
 }
+[data-dark] .btn {
+  border-color: var(--cream);
+  background: var(--cream);
+  color: #0a0a0a;
+}
+[data-dark] .btn:hover {
+  background: #0a0a0a;
+  color: var(--cream);
+}
 button:focus-visible,
 a:focus-visible {
   outline: 1.5px solid var(--ink);

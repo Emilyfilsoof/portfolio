@@ -441,6 +441,9 @@ function CvExcerpt() {
         <a className="btn" href={l5.cvPdf} download>
           Download full CV (PDF) ↓
         </a>
+        <a className="btn" href={profile.contact.linkedinHref}>
+          LinkedIn ↗
+        </a>
       </div>
     </section>
   );
@@ -454,7 +457,7 @@ function SayHi() {
       data-dark="1"
       data-kopen="380"
       className="bleed"
-      style={S(`position:relative;padding:896px 0 44px;scroll-margin-top:64px;background:#0A0A0A;color:${CREAM}`)}
+      style={S(`position:relative;padding:964px 0 44px;scroll-margin-top:64px;background:#0A0A0A;color:${CREAM}`)}
     >
       <h2 aria-label="Say hi" style={S(`position:absolute;left:0;right:0;top:${CY - 125}px;margin:0;display:flex;justify-content:center;${BIG(190)}`)}>
         <span data-kl="1" aria-hidden="true" style={S('display:inline-block;white-space:pre;will-change:transform')}>
@@ -478,19 +481,17 @@ function SayHi() {
         </button>
         <span data-copied="1" aria-live="polite" style={S(`position:absolute;left:0;right:0;top:-18px;${MONO}font-size:12px;letter-spacing:0.06em`)} />
       </div>
-      <div style={S(`position:absolute;left:0;right:0;top:772px;text-align:center;${LABEL}`)}>
-        <a className="u" href={`tel:${profile.contact.phoneHref}`}>
-          {l5.phone}
-        </a>{' '}
-        ·{' '}
-        <a className="u" href={profile.contact.linkedinHref}>
-          LinkedIn ↗
-        </a>{' '}
-        ·{' '}
-        <a className="u" href={l5.cvPdf} download>
-          CV (PDF) ↓
-        </a>
-        <div style={S('margin-top:10px')}>{l5.sayHi.open}</div>
+      <div style={S(`position:absolute;left:0;right:0;top:770px;text-align:center;${LABEL}`)}>
+        <a href={`tel:${profile.contact.phoneHref}`}>{l5.phone}</a>
+        <div style={S('margin:22px 0;display:flex;justify-content:center;gap:14px')}>
+          <a className="btn" href={profile.contact.linkedinHref}>
+            LinkedIn ↗
+          </a>
+          <a className="btn" href={l5.cvPdf} download>
+            CV (PDF) ↓
+          </a>
+        </div>
+        {l5.sayHi.open}
       </div>
       <p className="signoff">
         EMILY ROSE FILSOOF

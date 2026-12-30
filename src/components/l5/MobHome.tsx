@@ -321,9 +321,12 @@ function Cv() {
           </div>
         </div>
       </div>
-      <div style={S('margin-top:48px;display:flex;justify-content:center')}>
+      <div style={S('margin-top:48px;display:flex;flex-direction:column;align-items:center;gap:12px')}>
         <a className="btn" href={l5.cvPdf} download>
           Download full CV (PDF) ↓
+        </a>
+        <a className="btn" href={profile.contact.linkedinHref}>
+          LinkedIn ↗
         </a>
       </div>
     </section>
@@ -345,18 +348,20 @@ function SayHi() {
           {profile.contact.email}
         </a>
       </div>
-      <div style={S(`margin:2px 16px 0;display:flex;justify-content:center;gap:18px;${LABEL}font-size:11px`)}>
-        <a href={`tel:${profile.contact.phoneHref}`} style={S('padding:12px 0')}>
-          <span className="u">{l5.phone}</span>
-        </a>
-        <a href={profile.contact.linkedinHref} style={S('padding:12px 0')}>
-          <span className="u">LinkedIn ↗</span>
-        </a>
-        <a href={l5.cvPdf} download style={S('padding:12px 0')}>
-          <span className="u">CV (PDF) ↓</span>
+      <div style={S(`text-align:center;${LABEL}`)}>
+        <a href={`tel:${profile.contact.phoneHref}`} style={S('display:inline-block;padding:12px 16px')}>
+          {l5.phone}
         </a>
       </div>
-      <div style={S(`margin:10px 24px 0;text-align:center;text-wrap:balance;${LABEL}font-size:11px`)}>{l5.sayHi.open}</div>
+      <div style={S('margin:14px 24px 0;display:flex;justify-content:center;gap:12px')}>
+        <a className="btn" href={profile.contact.linkedinHref}>
+          LinkedIn ↗
+        </a>
+        <a className="btn" href={l5.cvPdf} download>
+          CV (PDF) ↓
+        </a>
+      </div>
+      <div style={S(`margin:26px 24px 0;text-align:center;text-wrap:balance;${LABEL}font-size:11px`)}>{l5.sayHi.open}</div>
       <p className="signoff">
         EMILY ROSE FILSOOF
         <Heart />
