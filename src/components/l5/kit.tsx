@@ -82,6 +82,21 @@ export function Portrait({ alt }: { alt: string }) {
   );
 }
 
+/** Sketch: the portrait six times, from a few pixels to the photo. The last one still breaks into pixels where you touch it. */
+export function PortraitRow({ alt, box }: { alt: string; box: (i: number) => string }) {
+  return (
+    <>
+      {[4, 8, 14, 24, 44].map((n, i) => (
+        <span key={n} aria-hidden="true" className={`pf pf-${n}`} style={S(box(i))} />
+      ))}
+      <div className="pxbox" data-pixels="1" style={S(`position:absolute;${box(5)}`)}>
+        <Img name="portrait" alt={alt} eager style={S('display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%')} />
+        <canvas aria-hidden="true" />
+      </div>
+    </>
+  );
+}
+
 /** An image from /public/images/l5 with its real width and height. */
 export function Img({
   name,

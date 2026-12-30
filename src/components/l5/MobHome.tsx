@@ -13,7 +13,7 @@ import {
   Lines,
   MONO,
   MUTE,
-  Portrait,
+  PortraitRow,
   S,
   SANS,
   pad2,
@@ -69,12 +69,13 @@ function Hero() {
   const h = l5.hero;
   return (
     <section id="m-top" className="mtop" style={S('position:relative;height:calc(640px + var(--air));overflow:hidden')}>
-      <Handwriting name="welcome-to" alt={h.welcomeAlt} style="left:38px;top:calc(-12px + var(--air) * 0.3);width:300px" />
-      <div style={S('position:absolute;left:50%;top:calc(108px + var(--air) * 0.3);width:194px;height:250px;margin-left:-97px')}>
-        <Portrait alt={h.portraitAlt} />
-      </div>
-      <Handwriting name="my-portfolio" style="left:40px;top:calc(350px + var(--air) * 0.3);width:290px" />
-      <Handwriting name="heart" style="left:30px;top:calc(447px + var(--air) * 0.3);width:77px" />
+      <Handwriting name="welcome-to" alt={h.welcomeAlt} style="left:22px;top:calc(32px + var(--air) * 0.3);width:122px" />
+      <Handwriting name="my-portfolio" style="left:154px;top:calc(27px + var(--air) * 0.3);width:120px" />
+      <Handwriting name="heart" style="left:280px;top:calc(25px + var(--air) * 0.3);width:30px" />
+      <PortraitRow
+        alt={h.portraitAlt}
+        box={(i) => `left:${20 + (i % 3) * 120}px;top:calc(${92 + Math.floor(i / 3) * 160}px + var(--air) * 0.3);width:110px;height:150px`}
+      />
       <div
         style={S(
           `position:absolute;right:20px;top:calc(466px + var(--air) * 0.3);width:250px;${SANS}font-weight:600;font-size:16px;line-height:1.3;letter-spacing:0.02em`,

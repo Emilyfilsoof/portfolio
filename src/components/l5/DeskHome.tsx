@@ -14,7 +14,7 @@ import {
   Lines,
   MONO,
   MUTE,
-  Portrait,
+  PortraitRow,
   S,
   SANS,
   SubList,
@@ -120,12 +120,10 @@ function Hero() {
   const h = l5.hero;
   return (
     <section id="top" data-sec="Index" style={S('position:relative;height:900px')}>
-      <Handwriting name="welcome-to" alt={h.welcomeAlt} style={`left:51px;top:${CY - 131}px;width:510px`} />
-      <Handwriting name="my-portfolio" style={`left:862px;top:${CY - 131}px;width:499px`} />
-      <Handwriting name="heart" style={`left:1364px;top:${CY - 128}px;width:116px`} />
-      <div style={S(`position:absolute;left:595px;top:${CY - 234}px;width:250px;height:340px`)}>
-        <Portrait alt={h.portraitAlt} />
-      </div>
+      <Handwriting name="welcome-to" alt={h.welcomeAlt} style={`left:114px;top:${CY - 204}px;width:137px`} />
+      <Handwriting name="my-portfolio" style={`left:262px;top:${CY - 210}px;width:134px`} />
+      <Handwriting name="heart" style={`left:402px;top:${CY - 212}px;width:33px`} />
+      <PortraitRow alt={h.portraitAlt} box={(i) => `left:${110 + i * 199.4}px;top:${CY - 143}px;width:183px;height:249px`} />
       <div
         style={S(
           `position:absolute;left:875px;top:${CY + 150}px;width:415px;${SANS}font-weight:600;font-size:24px;line-height:1.3;letter-spacing:0.02em`,
