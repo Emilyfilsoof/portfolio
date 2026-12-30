@@ -457,7 +457,7 @@ function SayHi() {
       data-dark="1"
       data-kopen="380"
       className="bleed"
-      style={S(`position:relative;padding:950px 0 64px;scroll-margin-top:64px;background:#0A0A0A;color:${CREAM}`)}
+      style={S(`position:relative;padding:926px 0 60px;scroll-margin-top:64px;background:#0A0A0A;color:${CREAM}`)}
     >
       <h2 aria-label="Say hi" style={S(`position:absolute;left:0;right:0;top:${CY - 125}px;margin:0;display:flex;justify-content:center;${BIG(190)}`)}>
         <span data-kl="1" aria-hidden="true" style={S('display:inline-block;white-space:pre;will-change:transform')}>
