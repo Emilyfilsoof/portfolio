@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { l5 } from '@/data/l5';
 import { profile } from '@/data/profile';
-import { HiPick } from './DeskParts';
 import {
   BIG,
   CREAM,
@@ -332,13 +331,12 @@ function Cv() {
 
 function SayHi() {
   return (
-    <section id="m-sayhi" data-dark="1" style={S(`position:relative;background:#0A0A0A;color:${CREAM};padding:20px 0 40px;overflow:hidden;scroll-margin-top:52px`)}>
+    <section id="m-sayhi" data-dark="1" style={S(`position:relative;background:#0A0A0A;color:${CREAM};padding:40px 0 40px;overflow:hidden;scroll-margin-top:52px`)}>
       {/* The big SAY HI is a desktop thing; on the phone the pixels are enough. Kept for screen readers. */}
       <h2 style={S('position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0')}>Say hi</h2>
-      <HiPick />
       <div data-hi="phone" aria-hidden="true" className="hibox" style={S('position:relative;width:390px;height:380px')}>
         <canvas />
-        <span data-hint="1" data-noscramble="1" style={S(`position:absolute;left:24px;bottom:-6px;${LABEL}font-size:11px`)} />
+        <span style={S(`position:absolute;left:24px;bottom:-6px;${LABEL}font-size:11px`)}>{l5.sayHi.tap}</span>
       </div>
       <Img name="open-to-work" alt={l5.sayHi.openAlt} style={S('position:relative;z-index:2;display:block;width:190px;height:auto;margin:-40px 0 0 182px;transform:rotate(-7deg);pointer-events:none')} />
       <div style={S('margin:34px 20px 0;text-align:center')}>

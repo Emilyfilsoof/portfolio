@@ -44,7 +44,6 @@ export const l5ImageSize: Record<string, [number, number]> = {
   'dr-vores-side-three-platforms': [1400, 840],
   'dsb-hero': [1068, 747],
   'dsb-impact': [930, 668],
-  'env-dark': [600, 963],
   'greenlog-actions': [895, 767],
   'greenlog-hero': [1076, 682],
   'greenlog-phases': [895, 715],

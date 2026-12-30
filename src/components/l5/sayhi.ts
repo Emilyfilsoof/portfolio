@@ -1,9 +1,9 @@
 /**
- * The pixels in Say hi. Drawn on one canvas in design units, by one loop that
- * only runs while something moves and the section is on screen. Under
- * prefers-reduced-motion everything stands finished and still.
- *
- * Three proposals, chosen with ?hi=1, 2 or 3 or the numbers in the section.
+ * The flower in Say hi. It grows from one pixel, like the one on Emily's
+ * LinkedIn cover, turns back to pixels under the mouse, and every click plants
+ * another. Drawn on one canvas in design units, by one loop that only runs
+ * while something moves and the section is on screen. Under
+ * prefers-reduced-motion the flowers stand finished and still.
  */
 import { reduced } from './runtime';
 
@@ -32,8 +32,6 @@ type Scene = {
 };
 
 const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-
-/* 1. A flower that grows from one pixel. Click to plant more. */
 
 const FINE = 48;
 const BLOCK = 8;
@@ -164,176 +162,13 @@ function flowers(s: Stage): Scene {
   };
 }
 
-/* Loose pixels, used by the envelope. */
-type Bit = Point & { vx: number; vy: number; c: string; t: number };
-
-/* 2. An envelope in pixels. It opens on its own; click and it sends a hi. */
-
-const HI = ['1010111', '1010010', '1110010', '1010010', '1010111'];
-
-function envelope(s: Stage): Scene {
-  const W = 30;
-  const H = 19;
-  const FLAP = 11;
-  const u = s.phone ? 8 : 11;
-  const left = Math.round(s.w / 2 - (W * u) / 2);
-  const top = s.phone ? 205 : 372;
-  const born = performance.now();
-  let sent = 0;
-  let lift = 0;
-  let bits: Bit[] = [];
-  const cell = (x: number, y: number, w: number, h: number, c: string) => {
-    const p = (v: number) => Math.round(v * s.scale);
-    s.g.fillStyle = c;
-    s.g.fillRect(p(left + x * u), p(top + y * u), p(left + (x + w) * u) - p(left + x * u), p(top + (y + h) * u) - p(top + y * u));
-  };
-  /** Half width of the flap, row by row from the fold to the tip. */
-  const flap = (rows: number, up: boolean, c: string, edge: string) => {
-    for (let r = 0; r < rows; r++) {
-      const inset = Math.round((r / rows) * (W / 2 - 1));
-      const y = up ? -r - 1 : r;
-      cell(inset, y, W - inset * 2, 1, c);
-      const e = Math.min(2, W / 2 - inset);
-      cell(inset, y, e, 1, edge);
-      cell(W - inset - e, y, e, 1, edge);
-    }
-  };
-  const clamp = (v: number) => Math.max(0, Math.min(1, v));
-  return {
-    draw(now, dt, mouse) {
-      const age = s.still ? 9999 : sent ? now - sent : now - born - 350;
-      // Sent: the letter goes down and the flap shuts, then it all opens again.
-      const open = sent ? (age < 700 ? 1 - clamp((age - 250) / 300) : clamp((age - 900) / 350)) : clamp(age / 350);
-      const rise = sent ? (age < 700 ? 1 - clamp(age / 250) : clamp((age - 1250) / 450)) : clamp((age - 350) / 450);
-      const near = !!mouse && !s.still && Math.abs(mouse.x - s.w / 2) < W * u * 0.6 && Math.abs(mouse.y - top - 40) < 260;
-      const want = near ? 1 : 0;
-      lift += (want - lift) * Math.min(1, dt / 90);
-      if (Math.abs(want - lift) < 0.02) lift = want;
-      cell(0, 0, W, H, '#8E1D0E');
-      const f = Math.round((open * 2 - 1) * FLAP);
-      if (f > 0) flap(f, true, '#8E1D0E', RED);
-      const y = Math.round(3 - rise * 11 - rise * lift * 3);
-      if (rise > 0) {
-        cell(3, y, W - 6, H - y - 2, CREAM);
-        HI.forEach((row, j) => [...row].forEach((on, i) => on === '1' && cell(8 + i * 2, y + 3 + j * 1.5, 2, 1.5, i < 3 ? RED : BLUE)));
-      }
-      // The pocket: two sides that meet in the middle, and the bottom fold.
-      for (let r = 0; r < H; r++) {
-        const side = Math.min(W / 2, Math.round((r / 11) * (W / 2)));
-        cell(0, r, side, 1, RED);
-        cell(W - side, r, side, 1, RED);
-        if (r > 10) {
-          const d = Math.round(((r - 10) / 9) * (W / 2 - 1));
-          cell(W / 2 - d - 1, r, 1, 1, '#B3260F');
-          cell(W / 2 + d, r, 1, 1, '#B3260F');
-        }
-      }
-      if (f < 0) flap(-f, false, '#F04A32', '#B3260F');
-      bits = bits.filter((b) => now - b.t < 1500);
-      bits.forEach((b) => {
-        const d = dt / 1000;
-        b.vy += 900 * d;
-        b.x += b.vx * d;
-        b.y += b.vy * d;
-        const k = now - b.t > 1100 ? 0.5 : 1;
-        s.g.fillStyle = b.c;
-        const q = Math.round(u * k * s.scale);
-        s.g.fillRect(Math.round(b.x / u) * u * s.scale, Math.round(b.y / u) * u * s.scale, q, q);
-      });
-      return !s.still && (age < 1800 || bits.length > 0 || lift !== want);
-    },
-    click() {
-      if (s.still) return;
-      const now = performance.now();
-      if (sent && now - sent < 1700) return;
-      sent = now;
-      for (let i = 0; i < 70; i++) {
-        const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
-        const v = 250 + Math.random() * 550;
-        bits.push({ x: s.w / 2, y: top - 20, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c: PAIRS[i % PAIRS.length][0], t: now });
-      }
-    },
-  };
-}
-
-/* 3. SAY HI built of pixels that scatter from the mouse and gather again. */
-
-function word(s: Stage): Scene {
-  const u = s.phone ? 7 : 11;
-  const cols = Math.floor(s.w / u);
-  const rows = Math.floor(s.h / u);
-  const c = document.createElement('canvas');
-  c.width = cols * 4;
-  c.height = rows * 4;
-  const x = c.getContext('2d', { willReadFrequently: true })!;
-  x.scale(4 / u, 4 / u);
-  x.textAlign = 'center';
-  x.font = `600 ${s.phone ? 178 : 350}px Archivo, sans-serif`;
-  if (s.phone) {
-    x.fillText('SAY', s.w / 2, 180);
-    x.fillText('HI', s.w / 2, 335);
-  } else x.fillText('SAY HI', s.w / 2, 480);
-  const d = x.getImageData(0, 0, c.width, c.height).data;
-  const dots: (Bit & { hx: number; hy: number })[] = [];
-  for (let j = 0; j < rows; j++)
-    for (let i = 0; i < cols; i++) {
-      let sum = 0;
-      for (let b = 0; b < 4; b++) for (let a = 0; a < 4; a++) sum += d[((j * 4 + b) * c.width + i * 4 + a) * 4 + 3];
-      if (sum < 16 * 127) continue;
-      const hx = i * u;
-      const hy = j * u;
-      dots.push({ hx, hy, x: s.still ? hx : Math.random() * s.w, y: s.still ? hy : Math.random() * s.h, vx: 0, vy: 0, c: PAIRS[Math.floor(Math.random() * 5)][0], t: 0 });
-    }
-  const reach = s.phone ? 70 : 120;
-  const push = (p: Point, r: number, f: number) =>
-    dots.forEach((q) => {
-      const dx = q.x - p.x;
-      const dy = q.y - p.y;
-      const l = Math.hypot(dx, dy) || 1;
-      if (l > r) return;
-      q.vx += (dx / l) * (1 - l / r) * f;
-      q.vy += (dy / l) * (1 - l / r) * f;
-    });
-  return {
-    draw(_now, dt, mouse) {
-      const k = dt / 1000;
-      if (mouse && !s.still) push(mouse, reach, 9000 * k);
-      let more = false;
-      const drag = Math.exp(-7 * k);
-      const q = Math.round((u - 1) * s.scale);
-      dots.forEach((b) => {
-        b.vx = (b.vx + (b.hx - b.x) * 60 * k) * drag;
-        b.vy = (b.vy + (b.hy - b.y) * 60 * k) * drag;
-        b.x += b.vx * k;
-        b.y += b.vy * k;
-        const away = Math.abs(b.x - b.hx) + Math.abs(b.y - b.hy);
-        if (away < 0.4 && Math.abs(b.vx) + Math.abs(b.vy) < 4) {
-          b.x = b.hx;
-          b.y = b.hy;
-          b.vx = b.vy = 0;
-        } else more = true;
-        s.g.fillStyle = away > u ? b.c : CREAM;
-        s.g.fillRect(Math.round(b.x * s.scale), Math.round(b.y * s.scale), q, q);
-      });
-      return more;
-    },
-    click(p) {
-      if (!s.still) push(p, s.phone ? 260 : 520, s.phone ? 1500 : 2800);
-    },
-  };
-}
-
-const SCENES = [flowers, envelope, word];
-
 export function attachSayHi(root: HTMLElement) {
   const box = root.querySelector<HTMLElement>('[data-hi]');
   const cv = box?.querySelector('canvas');
   const g = cv?.getContext('2d');
   if (!box || !cv || !g) return () => {};
   const phone = box.dataset.hi === 'phone';
-  const sec = box.parentElement!;
   const s: Stage = { g, w: box.offsetWidth, h: box.offsetHeight, scale: 1, phone, still: reduced() };
-  let which = Math.max(1, Math.min(3, Number(new URLSearchParams(window.location.search).get('hi')) || 1));
   let scene: Scene | null = null;
   let seen = false;
   let mouse: Point | null = null;
@@ -364,24 +199,6 @@ export function attachSayHi(root: HTMLElement) {
   const kick = () => {
     if (!raf) raf = requestAnimationFrame(frame);
   };
-  const show = () => {
-    sec.dataset.show = String(which);
-    sec.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-pick') === String(which))));
-    const what = ['plant', 'say hi', 'scatter'][which - 1];
-    box.setAttribute('data-view', `Click to ${what}`);
-    const hint = box.querySelector('[data-hint]');
-    if (hint) hint.textContent = `Tap to ${what}`;
-    scene = null;
-    if (!seen) return;
-    const go = which;
-    // The word is drawn from the font, so it waits for it.
-    const ready = which === 3 && document.fonts?.load ? document.fonts.load('600 100px Archivo') : Promise.resolve();
-    Promise.resolve(ready).then(() => {
-      if (go !== which || scene) return;
-      scene = SCENES[which - 1](s);
-      kick();
-    });
-  };
   const at = (e: MouseEvent) => {
     const r = box.getBoundingClientRect();
     return { x: ((e.clientX - r.left) / r.width) * s.w, y: ((e.clientY - r.top) / r.height) * s.h };
@@ -399,33 +216,25 @@ export function attachSayHi(root: HTMLElement) {
     scene?.click(at(e));
     kick();
   };
-  const onPick = (e: MouseEvent) => {
-    const b = (e.target as Element).closest?.('[data-pick]');
-    if (!b) return;
-    which = Number(b.getAttribute('data-pick'));
-    show();
-  };
   const io = new IntersectionObserver(
     (es) => {
       seen = es[es.length - 1].isIntersecting;
-      if (seen && !scene) show();
-      else if (seen) kick();
+      if (!seen) return;
+      scene ??= flowers(s);
+      kick();
     },
     { threshold: 0.45 },
   );
-  show();
   io.observe(box);
   box.addEventListener('pointermove', onMove);
   box.addEventListener('pointerleave', onLeave);
   box.addEventListener('click', onClick);
-  sec.addEventListener('click', onPick);
   window.addEventListener('resize', kick);
   return () => {
     io.disconnect();
     box.removeEventListener('pointermove', onMove);
     box.removeEventListener('pointerleave', onLeave);
     box.removeEventListener('click', onClick);
-    sec.removeEventListener('click', onPick);
     window.removeEventListener('resize', kick);
     cancelAnimationFrame(raf);
   };

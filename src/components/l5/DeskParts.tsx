@@ -1,19 +1,6 @@
 import Link from 'next/link';
 import { BIG, LABEL, LINE, S } from './kit';
 
-/** Preview only: switches between the three proposals for Say hi. */
-export function HiPick() {
-  return (
-    <div className="hipick">
-      {[1, 2, 3].map((n) => (
-        <button key={n} type="button" data-pick={n} aria-pressed={n === 1}>
-          {n}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 /** Bottom of a subpage: the next item as a big word, and the way back. */
 export function DeskNext({
   kind,

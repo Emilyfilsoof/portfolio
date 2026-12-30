@@ -24,7 +24,6 @@ import {
   siteViews,
   type ProjectView,
 } from './kit';
-import { HiPick } from './DeskParts';
 
 const CY = 430;
 
@@ -456,7 +455,7 @@ function SayHi() {
       className="bleed"
       style={S(`position:relative;height:960px;scroll-margin-top:64px;background:#0A0A0A;color:${CREAM}`)}
     >
-      <h2 aria-label="Say hi" className="hiword" style={S(`position:absolute;left:0;right:0;top:${CY - 125}px;margin:0;display:flex;justify-content:center;${BIG(190)}`)}>
+      <h2 aria-label="Say hi" style={S(`position:absolute;left:0;right:0;top:${CY - 125}px;margin:0;display:flex;justify-content:center;${BIG(190)}`)}>
         <span data-kl="1" aria-hidden="true" style={S('display:inline-block;white-space:pre;will-change:transform')}>
           {'SAY '}
         </span>
@@ -464,7 +463,7 @@ function SayHi() {
           HI
         </span>
       </h2>
-      <div data-hi="desk" aria-hidden="true" className="hibox" style={S('position:absolute;left:0;top:0;width:1440px;height:690px')}>
+      <div data-hi="desk" data-view={l5.sayHi.click} aria-hidden="true" className="hibox" style={S('position:absolute;left:0;top:0;width:1440px;height:690px')}>
         <canvas />
       </div>
       <Img
@@ -492,7 +491,6 @@ function SayHi() {
         </a>
         <div style={S('margin-top:10px')}>{l5.sayHi.open}</div>
       </div>
-      <HiPick />
       <div style={S('position:absolute;left:100px;right:100px;bottom:44px;display:flex;align-items:flex-end;gap:16px')}>
         <span style={S(`${SANS}font-size:28px;font-weight:500;white-space:nowrap`)}>EMILY ROSE FILSOOF</span>
         <svg aria-hidden="true" height="20" style={S('flex:1')}>

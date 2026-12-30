@@ -111,6 +111,8 @@ export const l5 = {
   sayHi: {
     open: 'Open to new opportunities in digital & product design, AI & technology',
     openAlt: 'Open to work',
+    click: 'Click to plant',
+    tap: 'Tap to plant',
   },
 
   /** One entry per project, in the order of ./projects. */
