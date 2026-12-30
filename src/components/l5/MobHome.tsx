@@ -361,7 +361,7 @@ function SayHi() {
           CV (PDF) ↓
         </a>
       </div>
-      <div style={S(`margin:26px 24px 0;text-align:center;text-wrap:balance;${LABEL}font-size:11px`)}>{l5.sayHi.open}</div>
+      <div style={S(`margin:28px 20px 0;text-align:center;text-wrap:balance;${LABEL}font-size:15px;line-height:1.45`)}>{l5.sayHi.open}</div>
       <p className="signoff">
         EMILY ROSE FILSOOF
         <Heart />
